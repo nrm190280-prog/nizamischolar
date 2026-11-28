@@ -930,24 +930,28 @@ if "current_app_mode" not in st.session_state:
 header_col_logo, header_col_tabs, header_col_tools = st.columns([1.5, 7.3, 1.2], gap="small")
 
 with header_col_logo:
-    if effective_theme == "dark":
-        logo_scholar_path = os.path.join(os.path.dirname(__file__), "logo_nizamischolar_darkmode.png")
-    else:
-        logo_scholar_path = os.path.join(os.path.dirname(__file__), "logo_nizamischolar.png")
-    if not os.path.exists(logo_scholar_path):
-        logo_scholar_path = os.path.join(os.path.dirname(__file__), "logo_nizamischolar.png")
+    logo_scholar_path = os.path.join(os.path.dirname(__file__), "logo_nizamischolar.png")
     if not os.path.exists(logo_scholar_path):
         logo_scholar_path = "/Users/mac/.gemini/antigravity/scratch/academic_assist/logo_nizamischolar.png"
     if os.path.exists(logo_scholar_path):
         try:
             with open(logo_scholar_path, "rb") as lf:
                 b64_sc = base64.b64encode(lf.read()).decode("utf-8")
-            # Dynamic Logo with live position and size, aligned strictly to the LEFT over the filter bar
-            logo_html = f"""
-            <div style="display: flex; align-items: center; justify-content: flex-start; height: 34px; padding-left: 0px; margin-left: {user_logo_offset}px;">
-                <img src="data:image/png;base64,{b64_sc}" style="height: {user_logo_height}px; max-height: 52px; width: auto; display: block; object-fit: contain;">
-            </div>
-            """
+            # 100% Pure Original Logo without any pixel filters
+            if effective_theme == "dark":
+                logo_html = f"""
+                <div style="display: flex; align-items: center; justify-content: flex-start; height: 34px; padding-left: 0px; margin-left: {user_logo_offset}px;">
+                    <div style="background: #ffffff; border-radius: 8px; padding: 2px 10px; display: inline-flex; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.35);">
+                        <img src="data:image/png;base64,{b64_sc}" style="height: {user_logo_height}px; max-height: 48px; width: auto; display: block; object-fit: contain;">
+                    </div>
+                </div>
+                """
+            else:
+                logo_html = f"""
+                <div style="display: flex; align-items: center; justify-content: flex-start; height: 34px; padding-left: 0px; margin-left: {user_logo_offset}px;">
+                    <img src="data:image/png;base64,{b64_sc}" style="height: {user_logo_height}px; max-height: 48px; width: auto; display: block; object-fit: contain;">
+                </div>
+                """
             st.markdown(logo_html, unsafe_allow_html=True)
         except Exception:
             st.markdown("""
@@ -4557,6 +4561,10 @@ with content_container:
             if "gs_selected_course" not in st.session_state:
                 st.session_state["gs_selected_course"] = None
 
+            qp_course = st.query_params.get("course")
+            if qp_course and qp_course in course_map:
+                st.session_state["gs_selected_course"] = qp_course
+
             # ================================================================
             # VIEW A: GENIUS SPACE CATALOG (CENTERED GRID OF BIG VISUAL CARDS)
             # ================================================================
@@ -4623,17 +4631,13 @@ with content_container:
                             </div>
                             """, unsafe_allow_html=True)
 
-                            btn_col1, btn_col2 = st.columns([1.5, 1.0])
-                            with btn_col1:
-                                btn_label = f"Уроки ({prog_pct}%) ➔" if prog_pct > 0 else "Розпочати ➔"
-                                if st.button(btn_label, key=f"cat_enter_btn_{idx}_{cname}", type="primary", use_container_width=True):
-                                    st.session_state["gs_selected_course"] = cname
-                                    st.session_state["gs_active_lesson_path"] = None
-                                    st.session_state["gs_active_module"] = None
-                                    st.rerun()
-                            with btn_col2:
-                                gdrive_f_url = GDRIVE_COURSE_LINKS.get(cname, GDRIVE_MAIN_FOLDER)
-                                st.link_button("📂 Диск", gdrive_f_url, use_container_width=True)
+                            btn_label = f"▶ Відкрити уроки ({prog_pct}%)" if prog_pct > 0 else "▶ Розпочати навчання"
+                            if st.button(btn_label, key=f"cat_enter_btn_{idx}_{cname}", type="primary", use_container_width=True):
+                                st.session_state["gs_selected_course"] = cname
+                                st.query_params["course"] = cname
+                                st.session_state["gs_active_lesson_path"] = None
+                                st.session_state["gs_active_module"] = None
+                                st.rerun()
 
             # ================================================================
             # VIEW B: INSIDE COURSE (PLAYER, MODULES & LESSONS — FULL WIDTH)
@@ -4650,6 +4654,7 @@ with content_container:
                 with nav_bar_col1:
                     if st.button("⬅️ Усі мої курси", key="btn_back_to_catalog", type="secondary", use_container_width=True):
                         st.session_state["gs_selected_course"] = None
+                        st.query_params.pop("course", None)
                         st.session_state["gs_active_lesson_path"] = None
                         st.rerun()
                 with nav_bar_col2:
