@@ -661,6 +661,28 @@ div[key*="mod_q"] div[role="radiogroup"] label:has(input:checked) {
 """, unsafe_allow_html=True)
 
 
+
+# Custom Designer Overrides
+custom_design = _persisted_state.get("custom_designer_settings", {})
+user_bg_color = custom_design.get("bg_color", "")
+user_card_bg = custom_design.get("card_bg", "")
+user_title_color = custom_design.get("title_color", "")
+user_title_size = custom_design.get("title_size", 17)
+user_logo_offset = custom_design.get("logo_offset", 20)
+
+if user_bg_color or user_card_bg or user_title_color or user_title_size != 17:
+    custom_css_rules = []
+    if user_bg_color:
+        custom_css_rules.append(f".stApp {{ background-color: {user_bg_color} !important; }}")
+    if user_card_bg:
+        custom_css_rules.append(f".gs-course-card {{ background: {user_card_bg} !important; }}")
+    if user_title_color:
+        custom_css_rules.append(f".gs-card-title {{ color: {user_title_color} !important; }}")
+    if user_title_size:
+        custom_css_rules.append(f".gs-card-title {{ font-size: {user_title_size}px !important; }}")
+    if custom_css_rules:
+        st.markdown(f"<style>{' '.join(custom_css_rules)}</style>", unsafe_allow_html=True)
+
 # === DYNAMIC THEME ENGINE (DAY / NIGHT / AUTO) ===
 if "theme_setting" not in st.session_state:
     st.session_state["theme_setting"] = _persisted_state.get("theme_setting", "auto")
@@ -696,11 +718,48 @@ if effective_theme == "light":
         border: 1px solid #e2e8f0 !important;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
     }
-    .gs-course-card div[style*="font-size: 17px"] {
+    .gs-card-title {
         color: #0f172a !important;
+        font-weight: 800 !important;
     }
-    .gs-course-card p {
-        color: #64748b !important;
+    .gs-card-desc {
+        color: #475569 !important;
+    }
+    /* Buttons in light mode: Crystal clear contrast */
+    button, div.stButton > button, div[data-testid="stButton"] button {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;
+    }
+    button p, div.stButton > button p, div[data-testid="stButton"] button p {
+        color: inherit !important;
+    }
+    button:hover, div.stButton > button:hover {
+        background: #f1f5f9 !important;
+        border-color: #3b82f6 !important;
+        color: #1d4ed8 !important;
+    }
+    button[kind="primary"], 
+    button[kind="primary"] *,
+    div.stButton > button[kind="primary"],
+    div.stButton > button[kind="primary"] *,
+    div[data-testid="stButton"] button[kind="primary"],
+    div[data-testid="stButton"] button[kind="primary"] * {
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+        color: #ffffff !important;
+        border-color: #1d4ed8 !important;
+    }
+    div.stButton > button[kind="secondary"],
+    div[data-testid="stButton"] button[kind="secondary"] {
+        background: #f8fafc !important;
+        color: #334155 !important;
+        border: 1px solid #cbd5e1 !important;
+    }
+    div.stButton > button[kind="secondary"]:hover,
+    div[data-testid="stButton"] button[kind="secondary"]:hover {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
     }
     .gs-player-card {
         background: #ffffff !important;
@@ -765,7 +824,7 @@ if "current_app_mode" not in st.session_state:
         st.session_state["current_app_mode"] = MODE_COURSES
 
 # Render Top Studio Header (Expanded logo column, buttons shifted left)
-header_col_logo, header_col_tabs, header_col_tools = st.columns([2.5, 6.3, 1.2], gap="small")
+header_col_logo, header_col_tabs, header_col_tools = st.columns([2.1, 6.7, 1.2], gap="small")
 
 with header_col_logo:
     logo_scholar_path = "/Users/mac/.gemini/antigravity/scratch/academic_assist/logo_nizamischolar.png"
@@ -773,13 +832,23 @@ with header_col_logo:
         try:
             with open(logo_scholar_path, "rb") as lf:
                 b64_sc = base64.b64encode(lf.read()).decode("utf-8")
-            st.markdown(f"""
-            <div style="padding-top: 1px;">
-                <div style="background: #ffffff; border-radius: 9px; padding: 3px 10px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 3px 12px rgba(0,0,0,0.45); border: 1.5px solid rgba(255,255,255,0.3);">
-                    <img src="data:image/png;base64,{b64_sc}" style="height: 38px; display: block; object-fit: contain;">
+            # In light theme, clean logo on transparent bg. In dark theme, crisp white pill badge.
+            # Shifted right by 22px (~5-6mm) towards the mode buttons.
+            if effective_theme == "light":
+                logo_html = f"""
+                <div style="display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; margin-left: {user_logo_offset}px;">
+                    <img src="data:image/png;base64,{b64_sc}" style="height: 44px; display: block; object-fit: contain;">
                 </div>
-            </div>
-            """, unsafe_allow_html=True)
+                """
+            else:
+                logo_html = f"""
+                <div style="display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; margin-left: {user_logo_offset}px;">
+                    <div style="background: #ffffff; border-radius: 9px; padding: 3px 10px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 3px 12px rgba(0,0,0,0.45); border: 1.5px solid rgba(255,255,255,0.3);">
+                        <img src="data:image/png;base64,{b64_sc}" style="height: 38px; display: block; object-fit: contain;">
+                    </div>
+                </div>
+                """
+            st.markdown(logo_html, unsafe_allow_html=True)
         except Exception:
             st.markdown("""
             <div style="display: flex; align-items: center; gap: 8px; padding-top: 4px;">
@@ -886,6 +955,41 @@ with header_col_tools:
                 st.toast("Ключ збережено!", icon="✅")
 
             st.markdown("---")
+            st.markdown("---")
+            st.markdown("##### 🎨 Режим Дизайнера (Live Editor)")
+            st.caption("Змінюйте кольори, розміри шрифтів та відступи наживо:")
+            
+            d_col1, d_col2 = st.columns(2)
+            with d_col1:
+                new_bg = st.color_picker("Колір фону сторінки:", value=user_bg_color or ("#f8fafc" if effective_theme == "light" else "#0a0a0c"), key="designer_bg_pick")
+                new_title_col = st.color_picker("Колір назв курсів:", value=user_title_color or ("#0f172a" if effective_theme == "light" else "#ffffff"), key="designer_title_col_pick")
+            with d_col2:
+                new_card = st.color_picker("Колір карток:", value=user_card_bg or ("#ffffff" if effective_theme == "light" else "#14151f"), key="designer_card_pick")
+                new_sz = st.slider("Розмір назви (px):", min_value=13, max_value=24, value=int(user_title_size), key="designer_title_sz_slider")
+
+            new_logo_off = st.slider("Зсув логотипа праворуч (px):", min_value=0, max_value=60, value=int(user_logo_offset), key="designer_logo_off_slider")
+
+            d_btn1, d_btn2 = st.columns(2)
+            with d_btn1:
+                if st.button("💾 Зберегти дизайн", key="save_designer_settings", type="primary", use_container_width=True):
+                    _persisted_state["custom_designer_settings"] = {
+                        "bg_color": new_bg,
+                        "card_bg": new_card,
+                        "title_color": new_title_col,
+                        "title_size": new_sz,
+                        "logo_offset": new_logo_off
+                    }
+                    save_app_state(_persisted_state)
+                    st.toast("Дизайн успішно збережено!", icon="🎨")
+                    st.rerun()
+            with d_btn2:
+                if st.button("🔄 Скинути стиль", key="reset_designer_settings", use_container_width=True):
+                    _persisted_state.pop("custom_designer_settings", None)
+                    save_app_state(_persisted_state)
+                    st.rerun()
+
+            st.markdown("---")
+            
             st.markdown("##### 🛠️ Дії відладки:")
             if st.button("🔄 Очистити кеш та стан", key="debug_clear_state", use_container_width=True):
                 if os.path.exists(STATE_FILE_PATH):
@@ -3949,6 +4053,23 @@ with content_container:
             transition: transform 0.2s ease, border-color 0.2s ease;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
         }
+        
+        .gs-card-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #ffffff;
+            min-height: 44px;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+        .gs-card-desc {
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.4;
+            min-height: 44px;
+            margin-top: 4px;
+            margin-bottom: 10px;
+        }
         .gs-course-card:hover {
             border-color: #3b82f6;
             transform: translateY(-2px);
@@ -4154,11 +4275,11 @@ with content_container:
                                         <span style="background: rgba(37, 99, 235, 0.25); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase;">{meta_d['tag']}</span>
                                         <span class="gs-rating">★ {meta_d['rating']}</span>
                                     </div>
-                                    <div style="font-size: 17px; font-weight: 800; color: #ffffff; min-height: 44px; line-height: 1.3; margin-bottom: 6px;">{meta_d['title']}</div>
+                                    <div class="gs-card-title">{meta_d['title']}</div>
                                     <div style="color: #64748b; font-size: 11.5px; margin-bottom: 6px; font-weight: 500;">
                                         📖 Уроків: <strong>{cinfo['videos']} з {cinfo['target']}</strong> · ⏱ {meta_d['hours']} · 💾 {cinfo['size_gb']:.1f} GB
                                     </div>
-                                    <p style="color: #94a3b8; font-size: 12px; line-height: 1.4; min-height: 44px; margin-top: 4px; margin-bottom: 10px;">{meta_d['desc']}</p>
+                                    <p class="gs-card-desc">{meta_d['desc']}</p>
                                     <div style="background: rgba(255,255,255,0.08); height: 5px; border-radius: 3px; margin: 8px 0 12px 0; overflow: hidden;">
                                         <div style="background: linear-gradient(90deg, #3b82f6, #10b981); width: {max(prog_pct, 4)}%; height: 100%;"></div>
                                     </div>
