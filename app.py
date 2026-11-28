@@ -48,6 +48,39 @@ from src.project_manager import ProjectManager, PROJECT_TYPES
 from src.study_archive import StudyArchiveManager
 from src.govprep_simulator import GovPrepSimulator
 
+def patch_streamlit_index_html():
+    """Inject OpenGraph meta tags into Streamlit's static index.html so Viber/Telegram/WhatsApp display the logo preview."""
+    try:
+        import streamlit
+        index_path = os.path.join(os.path.dirname(streamlit.__file__), "static", "index.html")
+        if os.path.exists(index_path) and os.access(index_path, os.W_OK):
+            with open(index_path, "r", encoding="utf-8") as f:
+                content = f.read()
+            if "og:image" not in content:
+                og_meta = """
+    <!-- Open Graph & Viber / Telegram / WhatsApp Rich Previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NizamiScholar" />
+    <meta property="og:title" content="🎓 NizamiScholar — Преміум Освітня Платформа" />
+    <meta property="og:description" content="Особистий кабінет студента: курси Genius Space (AI-агенти, SMM, маркетинг), відеоплеєр та тренажери ЄДКІ." />
+    <meta property="og:image" content="https://raw.githubusercontent.com/nrm190280-prog/nizamischolar/main/logo_nizamischolar.png" />
+    <meta property="og:image:secure_url" content="https://raw.githubusercontent.com/nrm190280-prog/nizamischolar/main/logo_nizamischolar.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="521" />
+    <meta property="og:image:height" content="225" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="🎓 NizamiScholar — Преміум Освітня Платформа" />
+    <meta name="twitter:description" content="Особистий кабінет студента: курси Genius Space, відеоплеєр та тренажери ЄДКІ." />
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/nrm190280-prog/nizamischolar/main/logo_nizamischolar.png" />
+                """
+                content = content.replace("<head>", f"<head>{og_meta}")
+                with open(index_path, "w", encoding="utf-8") as f:
+                    f.write(content)
+    except Exception:
+        pass
+
+patch_streamlit_index_html()
+
 # Page configuration
 st.set_page_config(
     page_title="NizamiScholar — Освітня Платформа",
