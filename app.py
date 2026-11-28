@@ -4334,54 +4334,82 @@ with content_container:
         </style>
         """, unsafe_allow_html=True)
 
-        courses_base_dir = "/Users/mac/Мої курси"
-        covers_dir = os.path.join(courses_base_dir, ".course_covers")
+        local_courses_dir = "/Users/mac/Мої курси"
+        bundled_meta_dir = os.path.join(os.path.dirname(__file__), "courses_meta")
+        manifest_file = os.path.join(bundled_meta_dir, "all_courses_manifest.json")
 
-        if not os.path.exists(courses_base_dir):
-            st.error(f"Папку курсів не знайдено: `{courses_base_dir}`")
+        if os.path.exists(local_courses_dir):
+            courses_base_dir = local_courses_dir
+            covers_dir = os.path.join(courses_base_dir, ".course_covers")
+            is_cloud_fallback = False
+        elif os.path.exists(manifest_file):
+            courses_base_dir = bundled_meta_dir
+            covers_dir = os.path.join(bundled_meta_dir, ".course_covers")
+            is_cloud_fallback = True
         else:
-            raw_course_folders = [f for f in sorted(os.listdir(courses_base_dir)) if os.path.isdir(os.path.join(courses_base_dir, f)) and not f.startswith(".")]
+            courses_base_dir = ""
+            covers_dir = ""
+            is_cloud_fallback = False
 
-            # Map course info & metadata
-            course_map = {}
-            for cname in raw_course_folders:
-                cpath = os.path.join(courses_base_dir, cname)
-                v_count = 0
-                sz = 0
-                for root, dirs, files in os.walk(cpath):
-                    for file in files:
-                        if file.endswith((".mp4", ".mov", ".mkv")) and not file.endswith(".part"):
-                            v_count += 1
-                            try:
-                                sz += os.path.getsize(os.path.join(root, file))
-                            except Exception:
-                                pass
+        if not courses_base_dir:
+            st.error("Базу курсів не знайдено.")
+        else:
+            if is_cloud_fallback:
+                with open(manifest_file, "r", encoding="utf-8") as mf:
+                    cloud_manifest = json.load(mf)
+                raw_course_folders = list(cloud_manifest.keys())
+                course_map = {}
+                for cname, minfo in cloud_manifest.items():
+                    course_map[cname] = {
+                        "videos": minfo.get("videos", 0),
+                        "target": minfo.get("target", 0),
+                        "size_gb": minfo.get("size_gb", 0),
+                        "path": "",
+                        "meta_json": os.path.join(bundled_meta_dir, f"all_{cname.lower()}_lessons.json")
+                    }
+            else:
+                raw_course_folders = [f for f in sorted(os.listdir(courses_base_dir)) if os.path.isdir(os.path.join(courses_base_dir, f)) and not f.startswith(".")]
 
-                json_candidates = [
-                    os.path.join(courses_base_dir, f"all_{cname.lower()}_lessons.json"),
-                    os.path.join(courses_base_dir, f"all_{cname.lower().replace('-', '_')}_lessons.json"),
-                    os.path.join(courses_base_dir, f"all_ai_digital_marketolog_lessons.json") if "marketolog" in cname.lower() else None,
-                    os.path.join(courses_base_dir, f"all_soft_skills_lessons.json") if "soft" in cname.lower() else None,
-                    os.path.join(courses_base_dir, f"all_aivc_lessons.json") if "video" in cname.lower() else None,
-                    os.path.join(courses_base_dir, f"all_english_lessons.json") if "english" in cname.lower() else None,
-                ]
-                meta_json = next((jc for jc in json_candidates if jc and os.path.exists(jc)), None)
-                total_target = v_count
-                if meta_json:
-                    try:
-                        with open(meta_json, "r", encoding="utf-8") as jf:
-                            m_data = json.load(jf)
-                            total_target = max(len(m_data), v_count)
-                    except Exception:
-                        pass
+                # Map course info & metadata
+                course_map = {}
+                for cname in raw_course_folders:
+                    cpath = os.path.join(courses_base_dir, cname)
+                    v_count = 0
+                    sz = 0
+                    for root, dirs, files in os.walk(cpath):
+                        for file in files:
+                            if file.endswith((".mp4", ".mov", ".mkv")) and not file.endswith(".part"):
+                                v_count += 1
+                                try:
+                                    sz += os.path.getsize(os.path.join(root, file))
+                                except Exception:
+                                    pass
 
-                course_map[cname] = {
-                    "videos": v_count,
-                    "target": total_target,
-                    "size_gb": sz / (1024**3),
-                    "path": cpath,
-                    "meta_json": meta_json
-                }
+                    json_candidates = [
+                        os.path.join(courses_base_dir, f"all_{cname.lower()}_lessons.json"),
+                        os.path.join(courses_base_dir, f"all_{cname.lower().replace('-', '_')}_lessons.json"),
+                        os.path.join(courses_base_dir, f"all_ai_digital_marketolog_lessons.json") if "marketolog" in cname.lower() else None,
+                        os.path.join(courses_base_dir, f"all_soft_skills_lessons.json") if "soft" in cname.lower() else None,
+                        os.path.join(courses_base_dir, f"all_aivc_lessons.json") if "video" in cname.lower() else None,
+                        os.path.join(courses_base_dir, f"all_english_lessons.json") if "english" in cname.lower() else None,
+                    ]
+                    meta_json = next((jc for jc in json_candidates if jc and os.path.exists(jc)), None)
+                    total_target = v_count
+                    if meta_json:
+                        try:
+                            with open(meta_json, "r", encoding="utf-8") as jf:
+                                m_data = json.load(jf)
+                                total_target = max(len(m_data), v_count)
+                        except Exception:
+                            pass
+
+                    course_map[cname] = {
+                        "videos": v_count,
+                        "target": total_target,
+                        "size_gb": sz / (1024**3),
+                        "path": cpath,
+                        "meta_json": meta_json
+                    }
 
             COURSE_META_INFO = {
                 "SMM": {
