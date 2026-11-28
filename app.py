@@ -677,28 +677,23 @@ else:  # auto by hour (Day: 7:00 - 19:00, Night: 19:00 - 7:00)
 
 st.session_state["effective_theme"] = effective_theme
 
-# Custom Designer Overrides (Live Auto-save)
-user_logo_offset = _persisted_state.get("logo_offset", 15)
-user_logo_height = _persisted_state.get("logo_height", 42)
+# Custom Designer Overrides State Management
+if "user_logo_offset" not in st.session_state:
+    st.session_state["user_logo_offset"] = int(_persisted_state.get("logo_offset", 15))
+if "user_logo_height" not in st.session_state:
+    st.session_state["user_logo_height"] = int(_persisted_state.get("logo_height", 42))
+
+user_logo_offset = st.session_state["user_logo_offset"]
+user_logo_height = st.session_state["user_logo_height"]
 
 if effective_theme == "light":
-    user_bg_color = _persisted_state.get("custom_day_bg", "")
-    user_card_bg = _persisted_state.get("custom_day_card", "")
-    user_title_color = _persisted_state.get("custom_day_title", "")
+    user_bg_color = st.session_state.get("custom_day_bg") or _persisted_state.get("custom_day_bg", "")
+    user_card_bg = st.session_state.get("custom_day_card") or _persisted_state.get("custom_day_card", "")
+    user_title_color = st.session_state.get("custom_day_title") or _persisted_state.get("custom_day_title", "")
 else:
-    user_bg_color = _persisted_state.get("custom_night_bg", "")
-    user_card_bg = _persisted_state.get("custom_night_card", "")
-    user_title_color = _persisted_state.get("custom_night_title", "")
-
-custom_css_rules = []
-if user_bg_color:
-    custom_css_rules.append(f".stApp {{ background-color: {user_bg_color} !important; }}")
-if user_card_bg:
-    custom_css_rules.append(f".gs-course-card {{ background: {user_card_bg} !important; }}")
-if user_title_color:
-    custom_css_rules.append(f".gs-card-title {{ color: {user_title_color} !important; }}")
-if custom_css_rules:
-    st.markdown(f"<style>{' '.join(custom_css_rules)}</style>", unsafe_allow_html=True)
+    user_bg_color = st.session_state.get("custom_night_bg") or _persisted_state.get("custom_night_bg", "")
+    user_card_bg = st.session_state.get("custom_night_card") or _persisted_state.get("custom_night_card", "")
+    user_title_color = st.session_state.get("custom_night_title") or _persisted_state.get("custom_night_title", "")
 
 # Standard Dark Theme CSS overrides
 if effective_theme == "dark" and not user_bg_color:
@@ -897,6 +892,17 @@ if effective_theme == "light":
     }
     </style>
     """, unsafe_allow_html=True)
+
+# Custom Designer Overrides (Injected LAST so user custom colors ALWAYS take precedence!)
+custom_css_rules = []
+if user_bg_color:
+    custom_css_rules.append(f".stApp {{ background-color: {user_bg_color} !important; }}")
+if user_card_bg:
+    custom_css_rules.append(f".gs-course-card {{ background: {user_card_bg} !important; }}")
+if user_title_color:
+    custom_css_rules.append(f".gs-card-title {{ color: {user_title_color} !important; }}")
+if custom_css_rules:
+    st.markdown(f"<style>{' '.join(custom_css_rules)}</style>", unsafe_allow_html=True)
 
 # === TOP STUDIO NAVIGATION BAR (SLOVO STUDIO STYLE) ===
 if "current_app_mode" not in st.session_state:
@@ -1104,18 +1110,21 @@ with header_col_tools:
 
                 new_day_bg = st.color_picker("Фон сторінки (День):", value=cur_day_bg, key="day_bg_picker")
                 if new_day_bg != cur_day_bg:
+                    st.session_state["custom_day_bg"] = new_day_bg
                     _persisted_state["custom_day_bg"] = new_day_bg
                     save_app_state(_persisted_state)
                     st.rerun()
 
                 new_day_card = st.color_picker("Фон карток (День):", value=cur_day_card, key="day_card_picker")
                 if new_day_card != cur_day_card:
+                    st.session_state["custom_day_card"] = new_day_card
                     _persisted_state["custom_day_card"] = new_day_card
                     save_app_state(_persisted_state)
                     st.rerun()
 
                 new_day_title = st.color_picker("Колір тексту (День):", value=cur_day_title, key="day_title_picker")
                 if new_day_title != cur_day_title:
+                    st.session_state["custom_day_title"] = new_day_title
                     _persisted_state["custom_day_title"] = new_day_title
                     save_app_state(_persisted_state)
                     st.rerun()
@@ -1127,18 +1136,21 @@ with header_col_tools:
 
                 new_night_bg = st.color_picker("Фон сторінки (Ніч):", value=cur_night_bg, key="night_bg_picker")
                 if new_night_bg != cur_night_bg:
+                    st.session_state["custom_night_bg"] = new_night_bg
                     _persisted_state["custom_night_bg"] = new_night_bg
                     save_app_state(_persisted_state)
                     st.rerun()
 
                 new_night_card = st.color_picker("Фон карток (Ніч):", value=cur_night_card, key="night_card_picker")
                 if new_night_card != cur_night_card:
+                    st.session_state["custom_night_card"] = new_night_card
                     _persisted_state["custom_night_card"] = new_night_card
                     save_app_state(_persisted_state)
                     st.rerun()
 
                 new_night_title = st.color_picker("Колір тексту (Ніч):", value=cur_night_title, key="night_title_picker")
                 if new_night_title != cur_night_title:
+                    st.session_state["custom_night_title"] = new_night_title
                     _persisted_state["custom_night_title"] = new_night_title
                     save_app_state(_persisted_state)
                     st.rerun()
@@ -1152,12 +1164,14 @@ with header_col_tools:
             with off_c1:
                 new_off = st.slider("Зсув праворуч (px):", min_value=-50, max_value=80, value=cur_logo_off, key="sl_logo_off")
                 if new_off != cur_logo_off:
+                    st.session_state["user_logo_offset"] = new_off
                     _persisted_state["logo_offset"] = new_off
                     save_app_state(_persisted_state)
                     st.rerun()
             with off_c2:
                 new_h = st.slider("Розмір висоти (px):", min_value=24, max_value=75, value=cur_logo_h, key="sl_logo_h")
                 if new_h != cur_logo_h:
+                    st.session_state["user_logo_height"] = new_h
                     _persisted_state["logo_height"] = new_h
                     save_app_state(_persisted_state)
                     st.rerun()
@@ -1165,22 +1179,30 @@ with header_col_tools:
             btn_l, btn_r, btn_m, btn_p = st.columns(4)
             with btn_l:
                 if st.button("⬅️ Вліво", key="btn_off_left", use_container_width=True):
-                    _persisted_state["logo_offset"] = cur_logo_off - 10
+                    val = cur_logo_off - 10
+                    st.session_state["user_logo_offset"] = val
+                    _persisted_state["logo_offset"] = val
                     save_app_state(_persisted_state)
                     st.rerun()
             with btn_r:
                 if st.button("Вправо ➡️", key="btn_off_right", use_container_width=True):
-                    _persisted_state["logo_offset"] = cur_logo_off + 10
+                    val = cur_logo_off + 10
+                    st.session_state["user_logo_offset"] = val
+                    _persisted_state["logo_offset"] = val
                     save_app_state(_persisted_state)
                     st.rerun()
             with btn_m:
                 if st.button("➖ Менше", key="btn_sz_less", use_container_width=True):
-                    _persisted_state["logo_height"] = max(24, cur_logo_h - 4)
+                    val = max(24, cur_logo_h - 4)
+                    st.session_state["user_logo_height"] = val
+                    _persisted_state["logo_height"] = val
                     save_app_state(_persisted_state)
                     st.rerun()
             with btn_p:
                 if st.button("➕ Більше", key="btn_sz_more", use_container_width=True):
-                    _persisted_state["logo_height"] = min(75, cur_logo_h + 4)
+                    val = min(75, cur_logo_h + 4)
+                    st.session_state["user_logo_height"] = val
+                    _persisted_state["logo_height"] = val
                     save_app_state(_persisted_state)
                     st.rerun()
 
@@ -4415,6 +4437,18 @@ with content_container:
                         "meta_json": meta_json
                     }
 
+            GDRIVE_COURSE_LINKS = {
+                "SMM": "https://drive.google.com/drive/folders/1HALjXZm5Yo3ZbXZqBFG36fTye6F-kZZ5",
+                "English_for_Freelancers": "https://drive.google.com/drive/folders/1MPHHDMSCjin9mLq_Ut6OTIVS4_iVvclV",
+                "Soft_Skills_IT": "https://drive.google.com/drive/folders/1z0_44XmQIuwWsxRIz5YT7pOqz0AyMXrV",
+                "AI_Agents": "https://drive.google.com/drive/folders/1QE3fAeHmklDQSap2VAEv15DveAnAlgWB",
+                "AI_Automation": "https://drive.google.com/drive/folders/18Tekphg94DgqHC-RZKgomKYIL00YCyH5",
+                "AI_Video_Creator": "https://drive.google.com/drive/folders/1D7AhqYVubp82Kg3E9zUuvfZw1WrSpGrP",
+                "AI_Specialist": "https://drive.google.com/drive/folders/1f6oDo_YGJoK4-6KCVvevvKoGEx3A2gTr",
+                "AI_Digital_Marketolog": "https://drive.google.com/drive/folders/1re42mMqEJ_5ved0npM8PgLQoySm-VaCz"
+            }
+            GDRIVE_MAIN_FOLDER = "https://drive.google.com/drive/folders/1jnmK422h42jpkC3Yl6hG0E7poxCJaIV8"
+
             COURSE_META_INFO = {
                 "SMM": {
                     "title": "SMM Спеціаліст (Соціальні мережі)",
@@ -4551,12 +4585,17 @@ with content_container:
                             </div>
                             """, unsafe_allow_html=True)
 
-                            btn_label = f"Продовжити ({prog_pct}%) ➔" if prog_pct > 0 else "Розпочати ➔"
-                            if st.button(btn_label, key=f"cat_enter_btn_{idx}_{cname}", type="primary", use_container_width=True):
-                                st.session_state["gs_selected_course"] = cname
-                                st.session_state["gs_active_lesson_path"] = None
-                                st.session_state["gs_active_module"] = None
-                                st.rerun()
+                            btn_col1, btn_col2 = st.columns([1.5, 1.0])
+                            with btn_col1:
+                                btn_label = f"Уроки ({prog_pct}%) ➔" if prog_pct > 0 else "Розпочати ➔"
+                                if st.button(btn_label, key=f"cat_enter_btn_{idx}_{cname}", type="primary", use_container_width=True):
+                                    st.session_state["gs_selected_course"] = cname
+                                    st.session_state["gs_active_lesson_path"] = None
+                                    st.session_state["gs_active_module"] = None
+                                    st.rerun()
+                            with btn_col2:
+                                gdrive_f_url = GDRIVE_COURSE_LINKS.get(cname, GDRIVE_MAIN_FOLDER)
+                                st.link_button("📂 Диск", gdrive_f_url, use_container_width=True)
 
             # ================================================================
             # VIEW B: INSIDE COURSE (PLAYER, MODULES & LESSONS — FULL WIDTH)
@@ -4704,11 +4743,12 @@ with content_container:
                         </div>
                         """, unsafe_allow_html=True)
 
-                        c_gd1, c_gd2 = st.columns([1, 1])
+                        c_gd1, c_gd2 = st.columns([1.5, 1.0])
                         with c_gd1:
-                            st.link_button("🎬 Дивитися відео на Google Диску", "https://drive.google.com/drive/my-drive", type="primary", use_container_width=True)
+                            gdrive_f_url = GDRIVE_COURSE_LINKS.get(cur_course, GDRIVE_MAIN_FOLDER)
+                            st.link_button(f"🎬 Відкрити папку курсу «{meta_d['title']}» на Google Диску", gdrive_f_url, type="primary", use_container_width=True)
                         with c_gd2:
-                            st.caption("ℹ️ Для перегляду офлайн на комп'ютері відкрийте `http://localhost:8525/`")
+                            st.caption("ℹ️ Відео транслюються безпосередньо з вашого хмарного сховища Google Drive.")
 
                         # Manual Navigation Controls (Zero Autoplay to prevent falling asleep)
                         ctrl_col1, ctrl_col2, ctrl_col3 = st.columns([2, 2, 2])
