@@ -3468,7 +3468,32 @@ with content_container:
                 st.rerun()
 
         with p_col2:
-            st.info(f"🔗 Посилання для користувача: ")
+            st.info(f"🔗 Посилання: `?student={active_prof_key}`")
+
+        # Admin View for Renat: Live Student Activity Tracker
+        if not is_guest_user:
+            with st.expander("📊 Журнал активності студентів та гостей (Хто заходив і що вивчав)", expanded=True):
+                st.caption("Тут фіксується активність кожного, хто відкриває платформу за вашим посиланням:")
+                act_file = os.path.join(STORAGE_DIR, "data", "student_activity_log.json")
+                if os.path.exists(act_file):
+                    try:
+                        with open(act_file, "r", encoding="utf-8") as f:
+                            act_data = json.load(f)
+                        if act_data:
+                            import pandas as pd
+                            df_act = pd.DataFrame(act_data)
+                            df_act.columns = ["Час візиту", "Студент / Профіль", "Дія", "Деталі (Курс / Тест / Розділ)"]
+                            st.dataframe(df_act, use_container_width=True, hide_index=True)
+                        else:
+                            st.info("Поки що активність не зафіксована.")
+                    except Exception as e:
+                        st.caption(f"Помилка читання логу: {e}")
+                else:
+                    st.info("Журнал активності очікує перших відвідувачів.")
+
+                st.markdown("##### 🔗 Швидкі персональні посилання для надсилання:")
+                st.code("👉 Для сина/друзів: https://nizamischolar.streamlit.app/?student=guest", language="text")
+                st.code("👉 Особистий вхід автора: https://nizamischolar.streamlit.app/?student=renat", language="text")
 
         prof = st.session_state.get("user_profile") or student_profiles.get(active_prof_key, {})
 
@@ -4045,6 +4070,11 @@ with content_container:
     # TAB 9: PRE-DIPLOMA INTERNSHIP (ПЕРЕДДИПЛОМНА ПРАКТИКА)
     # ==========================================
     elif selected_nav == NAV_OPTIONS[8]:
+        if is_guest_user:
+            st.warning("🔒 **Приватний авторський розділ досліджень**")
+            st.info("Матеріали магістерської практики та наукової роботи захищені авторським правом і доступні виключно автору — Ренату Нізамієву. Гостьовим користувачам доступ обмежено.")
+            st.stop()
+
         st.header("📋 9. Переддипломна практика (Юнаківська сільська рада, 05.10.2026 – 15.11.2026)")
         st.markdown("""
         Офіційний модуль адміністрування переддипломної практики магістра за спеціальністю **281 «Публічне управління та адміністрування»** (ДЗВО «УМО»):
