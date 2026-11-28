@@ -4612,6 +4612,19 @@ with content_container:
                                 fp = os.path.join(root, mf)
                                 notes_dict[mf] = fp
 
+                # Fallback to bundled structure on Cloud
+                if not course_modules:
+                    bundled_struct_file = os.path.join(os.path.dirname(__file__), "courses_meta", "all_courses_structure.json")
+                    if os.path.exists(bundled_struct_file):
+                        try:
+                            with open(bundled_struct_file, "r", encoding="utf-8") as sf:
+                                all_s = json.load(sf)
+                                c_mods = all_s.get(sel_cname, {})
+                                for m_t, l_list in c_mods.items():
+                                    course_modules[m_t] = [(item["filename"], "") for item in l_list]
+                        except Exception:
+                            pass
+
                 if not course_modules:
                     st.warning("⚠️ Відеоуроки цього курсу зараз завантажуються з Genius Space. Зачекайте або перевірте статус завантаження.")
                 else:
@@ -4631,7 +4644,7 @@ with content_container:
                         "Блок навчання",
                         options=mod_keys,
                         index=mod_keys.index(st.session_state["gs_active_module"]),
-                        format_func=lambda x: f"📁 {x} ({len(course_modules[x])} відео)",
+                        format_func=lambda x: f"📁 {x} ({len(course_modules[x])} уроків)",
                         label_visibility="collapsed",
                         key="gs_mod_select"
                     )
@@ -4663,17 +4676,39 @@ with content_container:
                         <div class="gs-player-card">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                                 <span style="color: #f97316; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">📍 УРОК {curr_idx + 1} з {len(current_lessons)}</span>
-                                <span style="background: #10b981; color: #ffffff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">▶ Зараз увімкнено</span>
+                                <span style="background: #10b981; color: #ffffff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">▶ Зараз увімкнено (HD 720p)</span>
                             </div>
                             <h3 style="margin: 0 0 6px 0; color: #ffffff; font-size: 19px; line-height: 1.3;">{cur_clean_title}</h3>
                             <div style="color: #64748b; font-size: 12px;">
-                                Модуль: {active_mod} · Обсяг: {cur_size_mb:.1f} MB · HD 720p
+                                Модуль: {active_mod} · Обсяг: {cur_size_mb:.1f} MB · Локальний перегляд
                             </div>
                         </div>
                         """, unsafe_allow_html=True)
 
                         # Video player centered full-width
                         st.video(active_lesson_path)
+                    else:
+                        cur_filename = current_lessons[curr_idx][0] if current_lessons else "Урок"
+                        cur_clean_title = cur_filename.replace(".mp4", "").replace(".mov", "").replace(".mkv", "")
+
+                        st.markdown(f"""
+                        <div class="gs-player-card">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                <span style="color: #3b82f6; font-size: 11px; font-weight: 700; text-transform: uppercase;">📍 УРОК {curr_idx + 1} з {len(current_lessons)}</span>
+                                <span style="background: #2563eb; color: #ffffff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">☁️ Хмарний доступ (Google Диск)</span>
+                            </div>
+                            <h3 style="margin: 0 0 6px 0; color: #ffffff; font-size: 19px;">{cur_clean_title}</h3>
+                            <div style="color: #94a3b8; font-size: 13px; line-height: 1.5; margin-top: 6px;">
+                                Модуль: <strong>{active_mod}</strong> · Відеофайл синхронізовано з Google Диском.
+                            </div>
+                        </div>
+                        """, unsafe_allow_html=True)
+
+                        c_gd1, c_gd2 = st.columns([1, 1])
+                        with c_gd1:
+                            st.link_button("🎬 Дивитися відео на Google Диску", "https://drive.google.com/drive/my-drive", type="primary", use_container_width=True)
+                        with c_gd2:
+                            st.caption("ℹ️ Для перегляду офлайн на комп'ютері відкрийте `http://localhost:8525/`")
 
                         # Manual Navigation Controls (Zero Autoplay to prevent falling asleep)
                         ctrl_col1, ctrl_col2, ctrl_col3 = st.columns([2, 2, 2])
