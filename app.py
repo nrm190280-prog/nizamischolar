@@ -929,7 +929,9 @@ if "current_app_mode" not in st.session_state:
 header_col_logo, header_col_tabs, header_col_tools = st.columns([1.9, 6.9, 1.2], gap="small")
 
 with header_col_logo:
-    logo_scholar_path = "/Users/mac/.gemini/antigravity/scratch/academic_assist/logo_nizamischolar.png"
+    logo_scholar_path = os.path.join(os.path.dirname(__file__), "logo_nizamischolar.png")
+    if not os.path.exists(logo_scholar_path):
+        logo_scholar_path = "/Users/mac/.gemini/antigravity/scratch/academic_assist/logo_nizamischolar.png"
     if os.path.exists(logo_scholar_path):
         try:
             with open(logo_scholar_path, "rb") as lf:
@@ -4447,6 +4449,16 @@ with content_container:
                 except Exception:
                     pass
 
+            # Load Direct Per-Lesson Video URLs (Zero-Auth Google Drive Playback)
+            gdrive_direct_file = os.path.join(os.path.dirname(__file__), "courses_meta", "all_lessons_direct_gdrive_links.json")
+            gdrive_direct_lessons = {}
+            if os.path.exists(gdrive_direct_file):
+                try:
+                    with open(gdrive_direct_file, "r", encoding="utf-8") as gdf:
+                        gdrive_direct_lessons = json.load(gdf)
+                except Exception:
+                    pass
+
             GDRIVE_COURSE_LINKS = {
                 "SMM": "https://drive.google.com/drive/folders/1HALjXZm5Yo3ZbXZqBFG36fTye6F-kZZ5",
                 "English_for_Freelancers": "https://drive.google.com/drive/folders/1MPHHDMSCjin9mLq_Ut6OTIVS4_iVvclV",
@@ -4668,7 +4680,7 @@ with content_container:
                         try:
                             with open(bundled_struct_file, "r", encoding="utf-8") as sf:
                                 all_s = json.load(sf)
-                                c_mods = all_s.get(sel_cname, {})
+                                c_mods = all_s.get(cur_course, {})
                                 for m_t, l_list in c_mods.items():
                                     course_modules[m_t] = [(item["filename"], "") for item in l_list]
                         except Exception:
@@ -4754,11 +4766,15 @@ with content_container:
                         """, unsafe_allow_html=True)
 
                         mod_gdrive_url = gdrive_modules.get(cur_course, {}).get(active_mod) or GDRIVE_COURSE_LINKS.get(cur_course, GDRIVE_MAIN_FOLDER)
+                        cur_direct_url = gdrive_direct_lessons.get(cur_course, {}).get(cur_filename)
                         c_gd1, c_gd2 = st.columns([1.5, 1.0])
                         with c_gd1:
-                            st.link_button(f"🎬 Відкрити папку «{active_mod}» на Google Диску", mod_gdrive_url, type="primary", use_container_width=True)
+                            if cur_direct_url:
+                                st.link_button(f"▶ Дивитися відео уроку онлайн", cur_direct_url, type="primary", use_container_width=True)
+                            else:
+                                st.link_button(f"🎬 Папка «{active_mod}» на Google Диску", mod_gdrive_url, type="primary", use_container_width=True)
                         with c_gd2:
-                            st.link_button("📂 Вся папка курсу на Диску", GDRIVE_COURSE_LINKS.get(cur_course, GDRIVE_MAIN_FOLDER), type="secondary", use_container_width=True)
+                            st.link_button("📂 Усі модулі курсу на Диску", GDRIVE_COURSE_LINKS.get(cur_course, GDRIVE_MAIN_FOLDER), type="secondary", use_container_width=True)
 
                         # Manual Navigation Controls (Zero Autoplay to prevent falling asleep)
                         ctrl_col1, ctrl_col2, ctrl_col3 = st.columns([2, 2, 2])
@@ -4808,6 +4824,7 @@ with content_container:
 
                             with c_card3:
                                 mod_gdrive_url = gdrive_modules.get(cur_course, {}).get(active_mod) or GDRIVE_COURSE_LINKS.get(cur_course, GDRIVE_MAIN_FOLDER)
+                                lesson_direct_url = gdrive_direct_lessons.get(cur_course, {}).get(fname) or mod_gdrive_url
                                 if fpath and os.path.exists(fpath):
                                     if is_curr:
                                         st.button("В ефірі ✓", key=f"active_btn_{l_idx}", disabled=True, use_container_width=True)
@@ -4816,7 +4833,7 @@ with content_container:
                                             st.session_state["gs_active_lesson_path"] = fpath
                                             st.rerun()
                                 else:
-                                    st.link_button("▶ Дивитися", mod_gdrive_url, type="primary", use_container_width=True, key=f"gdrive_lesson_btn_{l_idx}")
+                                    st.link_button("▶ Дивитися", lesson_direct_url, type="primary", use_container_width=True, key=f"gdrive_lesson_btn_{l_idx}")
 
                     # --- COURSE MATERIALS & NOTES ACCORDION ---
                     if notes_dict:

@@ -8,7 +8,8 @@
     "badge": "100% Завершено",
     "target": 52,
     "videos": 52,
-    "size_gb": 39.5
+    "size_gb": 39.5,
+    "gdrive_url": "https://drive.google.com/drive/folders/1HALjXZm5Yo3ZbXZqBFG36fTye6F-kZZ5"
   },
   "AI_Agents": {
     "title": "Створення AI-агентів з нуля",
@@ -19,7 +20,8 @@
     "badge": "Новинка",
     "target": 39,
     "videos": 19,
-    "size_gb": 7.9
+    "size_gb": 7.9,
+    "gdrive_url": "https://drive.google.com/drive/folders/1QE3fAeHmklDQSap2VAEv15DveAnAlgWB"
   },
   "AI_Automation": {
     "title": "AI-Автоматизація бізнес-процесів",
@@ -30,7 +32,8 @@
     "badge": "Практикум",
     "target": 33,
     "videos": 25,
-    "size_gb": 10.1
+    "size_gb": 10.1,
+    "gdrive_url": "https://drive.google.com/drive/folders/18Tekphg94DgqHC-RZKgomKYIL00YCyH5"
   },
   "AI_Digital_Marketolog": {
     "title": "AI Digital Маркетолог (Річний курс)",
@@ -41,7 +44,8 @@
     "badge": "Річна програма",
     "target": 47,
     "videos": 9,
-    "size_gb": 6.0
+    "size_gb": 6.0,
+    "gdrive_url": "https://drive.google.com/drive/folders/1re42mMqEJ_5ved0npM8PgLQoySm-VaCz"
   },
   "AI_Specialist": {
     "title": "Професія AI Спеціаліст (MoneyMaker)",
@@ -52,7 +56,8 @@
     "badge": "Флагман 2026",
     "target": 39,
     "videos": 12,
-    "size_gb": 7.0
+    "size_gb": 7.0,
+    "gdrive_url": "https://drive.google.com/drive/folders/1f6oDo_YGJoK4-6KCVvevvKoGEx3A2gTr"
   },
   "AI_Video_Creator": {
     "title": "AI Video Creator (Створення відео)",
@@ -63,7 +68,8 @@
     "badge": "Новинка",
     "target": 40,
     "videos": 15,
-    "size_gb": 7.8
+    "size_gb": 7.8,
+    "gdrive_url": "https://drive.google.com/drive/folders/1D7AhqYVubp82Kg3E9zUuvfZw1WrSpGrP"
   },
   "English_for_Freelancers": {
     "title": "English for IT & Freelancers",
@@ -74,7 +80,8 @@
     "badge": "100% Завершено",
     "target": 8,
     "videos": 8,
-    "size_gb": 7.9
+    "size_gb": 7.9,
+    "gdrive_url": "https://drive.google.com/drive/folders/1MPHHDMSCjin9mLq_Ut6OTIVS4_iVvclV"
   },
   "Soft_Skills_IT": {
     "title": "Soft Skills для IT та Бізнесу",
@@ -85,6 +92,7 @@
     "badge": "Фінішує",
     "target": 12,
     "videos": 11,
-    "size_gb": 4.7
+    "size_gb": 4.7,
+    "gdrive_url": "https://drive.google.com/drive/folders/1z0_44XmQIuwWsxRIz5YT7pOqz0AyMXrV"
   }
 }
