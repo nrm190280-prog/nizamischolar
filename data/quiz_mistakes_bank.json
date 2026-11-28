@@ -1,0 +1,1593 @@
+{
+  "281001": {
+    "0": {
+      "orig_q_idx": 0,
+      "question_snippet": "З якого моменту набуває чинності Постанова Кабінету Міністрів  України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "1": {
+      "orig_q_idx": 1,
+      "question_snippet": "В чому полягає взаємозв'язок між державною політикою та державною  стратегією?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "2": {
+      "orig_q_idx": 2,
+      "question_snippet": "Що потрібно зробити фахівцям з оцінювання, якщо засоби вимірювання  для оцінювання політики з орієнтацією на цілі відсут",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "3": {
+      "orig_q_idx": 3,
+      "question_snippet": "Які ознаки с оціальної спільноти НЕ характерні для організацій  громадянського суспільства (ОГС)?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "4": {
+      "orig_q_idx": 4,
+      "question_snippet": "Яким шляхом здійснюється моніторинг та оцінка результативності  реалізації державної регіональної політики?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "5": {
+      "orig_q_idx": 5,
+      "question_snippet": "Що розуміють під  національною безпекою?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "6": {
+      "orig_q_idx": 6,
+      "question_snippet": "До якого виду публічної служби відноситься професійна, на постійній  основі діяльність осіб, які займають посади в орган",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "7": {
+      "orig_q_idx": 7,
+      "question_snippet": "Як відбувається формування ефективного місцевого самоврядування в  Україні?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "8": {
+      "orig_q_idx": 8,
+      "question_snippet": "В чому полягає зміст когнітивного підходу до управління змінами?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "9": {
+      "orig_q_idx": 9,
+      "question_snippet": "Для чого у проєкті здійснюють SWOT-аналіз?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "10": {
+      "orig_q_idx": 10,
+      "question_snippet": "Як називаються кошти, які безоплатно та безповоротно передаються з  одного бюджету до іншого?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "11": {
+      "orig_q_idx": 11,
+      "question_snippet": "Яким суб' єктам (чи суб'єкту) належать зобов'язання за гарантованим  державним боргом?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "12": {
+      "orig_q_idx": 12,
+      "question_snippet": "Чим визначається ефективність особистих каналів комунікації в  публічному управлінні?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "13": {
+      "orig_q_idx": 13,
+      "question_snippet": "Виберіть яким законом України регулюються електронні петиції.",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "14": {
+      "orig_q_idx": 14,
+      "question_snippet": "Які елементи містить загальна модель процесу комунікації в публічному  управлінні?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "15": {
+      "orig_q_idx": 15,
+      "question_snippet": "За чиїм поданням призначається Міністр, який очолює Міністерство  цифрової політики ?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "16": {
+      "orig_q_idx": 16,
+      "question_snippet": "На кого поширюється дія чинного Закону України «Про державну  службу»?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "17": {
+      "orig_q_idx": 17,
+      "question_snippet": "Який принцип державної служби визначає обов’язок державного  службовця діяти лише на підставі, в межах повноважень та у ",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "18": {
+      "orig_q_idx": 18,
+      "question_snippet": "Який вид юридичної відповідальності публічного службовця передбачено  за порушення законодавства України про державну  р",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "19": {
+      "orig_q_idx": 19,
+      "question_snippet": "Який підхід представляє собою \"систематичний процес виявлення  успішних організацій та оцінки їх послуг і методів продук",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "20": {
+      "orig_q_idx": 20,
+      "question_snippet": "Хто є носієм суверенітету і єдиним джерелом влади в Україні?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "21": {
+      "orig_q_idx": 21,
+      "question_snippet": "Чим визначаються підстави набуття і припинення громадянства України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "22": {
+      "orig_q_idx": 22,
+      "question_snippet": "Кому належить право визначати і змінювати конституційний лад в Україні?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "23": {
+      "orig_q_idx": 23,
+      "question_snippet": "На яких засадах ґрунтується суспільне життя в Україні?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "24": {
+      "orig_q_idx": 24,
+      "question_snippet": "Яким чином Український народ здійснює владу?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "25": {
+      "orig_q_idx": 25,
+      "question_snippet": "На яких засадах в Україні здійснюється державна влада?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "26": {
+      "orig_q_idx": 26,
+      "question_snippet": "Що є головним обов’язком держави відповідно до Конституції України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "27": {
+      "orig_q_idx": 27,
+      "question_snippet": "На основі чого приймаються закони України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "28": {
+      "orig_q_idx": 28,
+      "question_snippet": "За яких умов можливе укладання міжнародних договорів, які суперечать Конституції України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "29": {
+      "orig_q_idx": 29,
+      "question_snippet": "Що є основним національним багатством, що перебуває під особливою охороною держави?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "30": {
+      "orig_q_idx": 30,
+      "question_snippet": "Хто від імені Українського народу здійснює права власника на землю, її надра?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "31": {
+      "orig_q_idx": 31,
+      "question_snippet": "Як зобов’язані діяти органи державної влади та органи місцевого самоврядування, їх посадові особи?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "32": {
+      "orig_q_idx": 32,
+      "question_snippet": "На кого покладається забезпечення державної безпеки і захист державного кордону України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "33": {
+      "orig_q_idx": 33,
+      "question_snippet": "Чи допускається звуження змісту та обсягу існуючих прав і свобод при прийнятті нових законів або внесенні змін до чинних",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "34": {
+      "orig_q_idx": 34,
+      "question_snippet": "Чи мають зворотну дію у часі закони та інші нормативно-правові акти?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "35": {
+      "orig_q_idx": 35,
+      "question_snippet": "Які акти мають бути доведені до відома населення у порядку, встановленому законом?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "36": {
+      "orig_q_idx": 36,
+      "question_snippet": "Що є державними символами України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "37": {
+      "orig_q_idx": 37,
+      "question_snippet": "Що гарантується Україною своїм громадянам, які перебувають за її межами?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "38": {
+      "orig_q_idx": 38,
+      "question_snippet": "Хто в Україні може користуватися правом доступу до державної служби?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "39": {
+      "orig_q_idx": 39,
+      "question_snippet": "Хто має право на участь в управлінні державними справами?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "40": {
+      "orig_q_idx": 40,
+      "question_snippet": "З якого моменту заарештованому чи затриманому надається можливість користуватися правничою допомогою захисника?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "41": {
+      "orig_q_idx": 41,
+      "question_snippet": "У яких випадках допускається збирання, зберігання, використання та поширення конфіденційної інформації про особу без її ",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "42": {
+      "orig_q_idx": 42,
+      "question_snippet": "Який державний орган може встановити обмеження щодо реалізації громадянами права проводити збори, мітинги, походи і демо",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "43": {
+      "orig_q_idx": 43,
+      "question_snippet": "Що зобов’язані здійснити (вчинити) громадяни, які мають намір провести збори, мітинги, походи і демонстрації?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "44": {
+      "orig_q_idx": 44,
+      "question_snippet": "Що зобов’язані здійснити органи державної влади, органи місцевого самоврядування у разі надходження до них колективних п",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "45": {
+      "orig_q_idx": 45,
+      "question_snippet": "На підставі чого може бути заборона страйку?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "46": {
+      "orig_q_idx": 46,
+      "question_snippet": "За зверненням якого органу Конституційний Суд України надає висновок щодо додержання конституційної процедури розслідува",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "47": {
+      "orig_q_idx": 47,
+      "question_snippet": "Які особи відповідно до Конституції України не мають права голосу на виборах та референдумах?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "48": {
+      "orig_q_idx": 48,
+      "question_snippet": "Кому відповідно до Конституції України належить право на свободу об’єднання у політичні партії та громадські організації",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "49": {
+      "orig_q_idx": 49,
+      "question_snippet": "Хто має право направляти індивідуальні чи колективні письмові звернення або особисто звертатися до органів державної вла",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "50": {
+      "orig_q_idx": 50,
+      "question_snippet": "Хто має право на страйк для захисту своїх економічних і соціальних інтересів?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "51": {
+      "orig_q_idx": 51,
+      "question_snippet": "Кому гарантується право на оскарження в суді рішень, дій чи бездіяльності органів державної влади?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "52": {
+      "orig_q_idx": 52,
+      "question_snippet": "Які форми народного волевиявлення в Україні передбачені Конституцією України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "53": {
+      "orig_q_idx": 53,
+      "question_snippet": "Як Конституція України врегульовує використання в Україні примусової праці?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "54": {
+      "orig_q_idx": 54,
+      "question_snippet": "Щодо законопроектів з яких питань не допускається референдум в Україні?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "55": {
+      "orig_q_idx": 55,
+      "question_snippet": "Ким призначається всеукраїнський референдум?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "56": {
+      "orig_q_idx": 56,
+      "question_snippet": "Які питання вирішуються виключно всеукраїнським референдумом?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "57": {
+      "orig_q_idx": 57,
+      "question_snippet": "Яким органом влади в Україні є Верховна Рада України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "58": {
+      "orig_q_idx": 58,
+      "question_snippet": "Як обирається конституційний склад Верховної Ради України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "59": {
+      "orig_q_idx": 59,
+      "question_snippet": "Якими актами визначаються повноваження народних депутатів України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "60": {
+      "orig_q_idx": 60,
+      "question_snippet": "Ким призначаються і в який період проводяться позачергові вибори до Верховної Ради України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "61": {
+      "orig_q_idx": 61,
+      "question_snippet": "З якого моменту починаються повноваження народних депутатів України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "62": {
+      "orig_q_idx": 62,
+      "question_snippet": "В якому випадку достроково припиняються повноваження народного депутата України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "63": {
+      "orig_q_idx": 63,
+      "question_snippet": "Ким скликаються позачергові сесії Верховної Ради України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "64": {
+      "orig_q_idx": 64,
+      "question_snippet": "Яким актом встановлюється порядок роботи Верховної Ради України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "65": {
+      "orig_q_idx": 65,
+      "question_snippet": "Що належить до повноважень Верховної Ради України у бюджетній сфері?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "66": {
+      "orig_q_idx": 66,
+      "question_snippet": "Хто здійснює парламентський контроль за додержанням конституційних прав і свобод людини і громадянина?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "67": {
+      "orig_q_idx": 67,
+      "question_snippet": "Хто є гарантом додержання прав і свобод людини і громадянина?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "68": {
+      "orig_q_idx": 68,
+      "question_snippet": "Скільки строків підряд одна й та ж сама особа може бути Президентом України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "69": {
+      "orig_q_idx": 69,
+      "question_snippet": "Які повноваження має Президент України з мотивів невідповідності актів Кабінету Міністрів України Конституції України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "70": {
+      "orig_q_idx": 70,
+      "question_snippet": "На кого покладається у разі дострокового припинення повноважень Президента України виконання обов’язків Президента Украї",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "71": {
+      "orig_q_idx": 71,
+      "question_snippet": "Хто є Головою Ради національної безпеки і оборони України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "72": {
+      "orig_q_idx": 72,
+      "question_snippet": "Які акти видає Президент України на основі та на виконання Конституції і законів України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "73": {
+      "orig_q_idx": 73,
+      "question_snippet": "Ким призначається на посаду Прем’єр-міністр України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "74": {
+      "orig_q_idx": 74,
+      "question_snippet": "Хто входить до складу Кабінету Міністрів України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "75": {
+      "orig_q_idx": 75,
+      "question_snippet": "Чим відповідно до Конституції України визначаються повноваження Кабінету Міністрів України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "76": {
+      "orig_q_idx": 76,
+      "question_snippet": "Які акти в межах компетенції видає Кабінет Міністрів України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "77": {
+      "orig_q_idx": 77,
+      "question_snippet": "Перед ким відповідальний Кабінет Міністрів України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "78": {
+      "orig_q_idx": 78,
+      "question_snippet": "Перед ким відповідальні при здійсненні своїх повноважень голови місцевих державних адміністрацій?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "79": {
+      "orig_q_idx": 79,
+      "question_snippet": "Ким призначаються на посаду і звільняються з посади голови місцевих державних адміністрацій?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "80": {
+      "orig_q_idx": 80,
+      "question_snippet": "Яку функцію здійснює прокуратура України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "81": {
+      "orig_q_idx": 81,
+      "question_snippet": "Який суд є найвищим у системі судоустрою України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "82": {
+      "orig_q_idx": 82,
+      "question_snippet": "За якими принципами будується система судоустрою України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "83": {
+      "orig_q_idx": 83,
+      "question_snippet": "Які суди діють з метою захисту прав, свобод та інтересів особи у сфері публічно-правових відносин?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "84": {
+      "orig_q_idx": 84,
+      "question_snippet": "На який юридичний спір поширюється юрисдикція судів?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "85": {
+      "orig_q_idx": 85,
+      "question_snippet": "Який строк повноважень сільської, селищної, міської ради?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "86": {
+      "orig_q_idx": 86,
+      "question_snippet": "Які органи самоорганізації населення передбачені Конституцією України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "87": {
+      "orig_q_idx": 87,
+      "question_snippet": "Коли відбуваються чергові вибори сільських, селищних, міських, районних, обласних рад, сільських, селищних, міських голі",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "88": {
+      "orig_q_idx": 88,
+      "question_snippet": "Чим визначається статус голів, депутатів і виконавчих органів сільської, селищної ради та їхні повноваження, порядок утв",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "89": {
+      "orig_q_idx": 89,
+      "question_snippet": "Чим є місцеве самоврядування в Україні?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "90": {
+      "orig_q_idx": 90,
+      "question_snippet": "Який строк повноважень Верховної Ради Автономної Республіки Крим, депутати якої обрані на чергових виборах?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "91": {
+      "orig_q_idx": 91,
+      "question_snippet": "Яким органом є Верховна Рада Автономної Республіки Крим?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "92": {
+      "orig_q_idx": 92,
+      "question_snippet": "Яким органом є Рада міністрів Автономної Республіки Крим?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "93": {
+      "orig_q_idx": 93,
+      "question_snippet": "Що складає систему адміністративно-територіального устрою України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "94": {
+      "orig_q_idx": 94,
+      "question_snippet": "До чиїх повноважень належить утворення і ліквідація районів, встановлення і зміна меж районів і міст, віднесення населен",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "95": {
+      "orig_q_idx": 95,
+      "question_snippet": "В якому обсязі закони та інші акти можуть бути визнані Конституційним Судом України неконституційними?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "96": {
+      "orig_q_idx": 96,
+      "question_snippet": "Хто призначає суддів Конституційного Суду України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "97": {
+      "orig_q_idx": 97,
+      "question_snippet": "Чи є обов’язковими за своєю юридичною силою рішення та висновки Конституційного Суду України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "98": {
+      "orig_q_idx": 98,
+      "question_snippet": "Чи можуть бути оскаржені рішення та висновки Конституційного Суду України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "99": {
+      "orig_q_idx": 99,
+      "question_snippet": "Який порядок внесення змін до Конституції України в умовах воєнного або надзвичайного стану?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "100": {
+      "orig_q_idx": 100,
+      "question_snippet": "З якого дня набула чинності Конституція України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "101": {
+      "orig_q_idx": 101,
+      "question_snippet": "На яку територію поширюється суверенітет України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "102": {
+      "orig_q_idx": 102,
+      "question_snippet": "Яка форма державного устрою в Україні?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "103": {
+      "orig_q_idx": 103,
+      "question_snippet": "Яка із перелічених складових принципу верховенства права закріплена в Конституції України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "104": {
+      "orig_q_idx": 104,
+      "question_snippet": "Норми якого нормативно-правового акта є нормами прямої дії?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "105": {
+      "orig_q_idx": 105,
+      "question_snippet": "Що визнається найвищою соціальною цінністю в Україні?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "106": {
+      "orig_q_idx": 106,
+      "question_snippet": "Чи є вичерпним перелік прав і свобод людини і громадянина, закріплених в Конституції України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "107": {
+      "orig_q_idx": 107,
+      "question_snippet": "Яка відповідальність передбачена за відмову особи давати показання або пояснення щодо себе, членів сім’ї чи близьких род",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "108": {
+      "orig_q_idx": 108,
+      "question_snippet": "Хто відповідно до Основного Закону України зобов’язаний неухильно додержуватися Конституції України та законів України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "109": {
+      "orig_q_idx": 109,
+      "question_snippet": "До якого моменту особа вважається невинуватою у вчиненні злочину і не може бути притягнута до кримінальної відповідально",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "110": {
+      "orig_q_idx": 110,
+      "question_snippet": "За чиїм рішенням може бути заарештована або триматися під вартою людина?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "111": {
+      "orig_q_idx": 111,
+      "question_snippet": "На який державний орган покладено обов’язок захищати права і свободи людини і громадянина?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "112": {
+      "orig_q_idx": 112,
+      "question_snippet": "Хто має право голосу на виборах і референдумах?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "113": {
+      "orig_q_idx": 113,
+      "question_snippet": "На кого покладається оборона України, захист її суверенітету, територіальної цілісності і недоторканності?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "114": {
+      "orig_q_idx": 114,
+      "question_snippet": "Яку ідеологію держава може визнати обов’язковою?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "115": {
+      "orig_q_idx": 115,
+      "question_snippet": "Чи може громадянин бути позбавлений громадянства?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "116": {
+      "orig_q_idx": 116,
+      "question_snippet": "Коли відбуваються чергові вибори до Верховної Ради України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "117": {
+      "orig_q_idx": 117,
+      "question_snippet": "Коли припиняються повноваження народних депутатів України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "118": {
+      "orig_q_idx": 118,
+      "question_snippet": "Коли Верховна Рада України збирається на першу сесію?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "119": {
+      "orig_q_idx": 119,
+      "question_snippet": "У якому випадку Верховна Рада України збирається на засідання без скликання?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "120": {
+      "orig_q_idx": 120,
+      "question_snippet": "Кому належить право законодавчої ініціативи у Верховній Раді України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "121": {
+      "orig_q_idx": 121,
+      "question_snippet": "До чиїх повноважень належить усунення Президента України з поста в порядку особливої процедури (імпічменту), встановлено",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "122": {
+      "orig_q_idx": 122,
+      "question_snippet": "Які законопроекти розглядаються Верховною Радою України позачергово?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "123": {
+      "orig_q_idx": 123,
+      "question_snippet": "Які питання визначаються/встановлюються виключно законами України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "124": {
+      "orig_q_idx": 124,
+      "question_snippet": "Яким нормативно-правовим актом визначаються будь-які видатки держави на загальносуспільні потреби, розмір і цільове спря",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "125": {
+      "orig_q_idx": 125,
+      "question_snippet": "Який державний орган здійснює контроль від імені Верховної Ради України за надходженням коштів до Державного бюджету Укр",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "126": {
+      "orig_q_idx": 126,
+      "question_snippet": "Хто може бути обраний Президентом України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "127": {
+      "orig_q_idx": 127,
+      "question_snippet": "Хто є Верховним Головнокомандувачем Збройних Сил України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "128": {
+      "orig_q_idx": 128,
+      "question_snippet": "Хто має право вето щодо прийнятих Верховною Радою України законів (крім законів про внесення змін до Конституції України",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "129": {
+      "orig_q_idx": 129,
+      "question_snippet": "Якій посадовій особі Президент України може передати свої повноваження?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "130": {
+      "orig_q_idx": 130,
+      "question_snippet": "Повноваження Президента України припиняються достроково у разі?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "131": {
+      "orig_q_idx": 131,
+      "question_snippet": "До повноважень якої посадової особи належить здійснення керівництва роботою Кабінету Міністрів України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "132": {
+      "orig_q_idx": 132,
+      "question_snippet": "До чиїх повноважень належить розробка проекту закону про Державний бюджет України і забезпечення виконання затвердженого",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "133": {
+      "orig_q_idx": 133,
+      "question_snippet": "Які акти Кабінету Міністрів України є обов’язковими для виконання?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "134": {
+      "orig_q_idx": 134,
+      "question_snippet": "До чиїх повноважень належить здійснення виконавчої влади в областях і районах, містах Києві та Севастополі?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "135": {
+      "orig_q_idx": 135,
+      "question_snippet": "До чиїх повноважень належить скасування рішень голів місцевих державних адміністрацій, що суперечать Конституції та зако",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "136": {
+      "orig_q_idx": 136,
+      "question_snippet": "До чиїх повноважень належить прийняття рішення про відставку голови місцевої державної адміністрації, якщо недовіру голо",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "137": {
+      "orig_q_idx": 137,
+      "question_snippet": "Якими нормативно-правовими актами визначається організація, повноваження і порядок діяльності Кабінету Міністрів України",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "138": {
+      "orig_q_idx": 138,
+      "question_snippet": "До чиїх повноважень належить здійснення правосуддя в Україні?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "139": {
+      "orig_q_idx": 139,
+      "question_snippet": "В яких випадках передбачено створення надзвичайних та особливих судів?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "140": {
+      "orig_q_idx": 140,
+      "question_snippet": "На який строк суддя обіймає посаду?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "141": {
+      "orig_q_idx": 141,
+      "question_snippet": "За яких умов припиняються повноваження судді?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "142": {
+      "orig_q_idx": 142,
+      "question_snippet": "До чиїх повноважень належить призначення на посаду судді?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "143": {
+      "orig_q_idx": 143,
+      "question_snippet": "Які основні засади судочинства?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "144": {
+      "orig_q_idx": 144,
+      "question_snippet": "Який інститут діє в Україні для надання професійної правничої допомоги?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "145": {
+      "orig_q_idx": 145,
+      "question_snippet": "Які з перелічених міст мають спеціальний статус, який визначається законами України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "146": {
+      "orig_q_idx": 146,
+      "question_snippet": "На якій території рішення та постанови Верховної Ради Автономної Республіки Крим є обов’язковими до виконання?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "147": {
+      "orig_q_idx": 147,
+      "question_snippet": "Який строк повноважень сільського, селищного, міського голови, обраного на чергових виборах?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "148": {
+      "orig_q_idx": 148,
+      "question_snippet": "З яких підстав рішення органів місцевого самоврядування зупиняються у встановленому законом порядку?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "149": {
+      "orig_q_idx": 149,
+      "question_snippet": "До повноважень якого судового органу віднесено вирішення питання про відповідність Конституції України законів України, ",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "150": {
+      "orig_q_idx": 150,
+      "question_snippet": "Скільки суддів входить до складу Конституційного Суду України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "151": {
+      "orig_q_idx": 151,
+      "question_snippet": "Чи можуть бути скасовані конституційні права і свободи?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "152": {
+      "orig_q_idx": 152,
+      "question_snippet": "Яке право гарантується громадянам, які належать до національних меншин?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "153": {
+      "orig_q_idx": 153,
+      "question_snippet": "Коли, у разі дострокового припинення повноважень Верховної Ради України, достроково припиняються повноваження народного ",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "154": {
+      "orig_q_idx": 154,
+      "question_snippet": "Протягом якого терміну затверджуються укази Президента України про введення воєнного чи надзвичайного стану в Україні аб",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "155": {
+      "orig_q_idx": 155,
+      "question_snippet": "В який строк, у разі оголошення указу Президента України про введення воєнного чи надзвичайного стану в Україні або окре",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "156": {
+      "orig_q_idx": 156,
+      "question_snippet": "Що належить до повноважень Верховної Ради України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "157": {
+      "orig_q_idx": 157,
+      "question_snippet": "Хто має право обирати і відкликати з посад Голову Верховної Ради України, Першого заступника і заступника Голови Верховн",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "158": {
+      "orig_q_idx": 158,
+      "question_snippet": "Яким актом встановлюється організація і порядок діяльності комітетів Верховної Ради України, її тимчасових спеціальних і",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "159": {
+      "orig_q_idx": 159,
+      "question_snippet": "Протягом якого строку не можуть бути припинені повноваження Верховної Ради України, що обрана на позачергових виборах, п",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "160": {
+      "orig_q_idx": 160,
+      "question_snippet": "В який період повноваження Верховної Ради України не можуть бути припинені Президентом України достроково?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "161": {
+      "orig_q_idx": 161,
+      "question_snippet": "Протягом якого строку після отримання закону Президент України підписує його?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "162": {
+      "orig_q_idx": 162,
+      "question_snippet": "В якому випадку Президент України зобов’язаний підписати та офіційно оприлюднити закон протягом десяти днів?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "163": {
+      "orig_q_idx": 163,
+      "question_snippet": "Протягом якого строку Президент України зобов’язаний підписати та офіційно оприлюднити закон, який був прийнятий під час",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "164": {
+      "orig_q_idx": 164,
+      "question_snippet": "За чиїм підписом опубліковується закон, прийнятий Верховною Радою України під час повторного розгляду, якщо Президент Ук",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "165": {
+      "orig_q_idx": 165,
+      "question_snippet": "Хто і в який термін подає до Верховної Ради України проект закону про Державний бюджет України на наступний рік?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "166": {
+      "orig_q_idx": 166,
+      "question_snippet": "В який період проводяться вибори Президента України у разі дострокового припинення його повноважень?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "167": {
+      "orig_q_idx": 167,
+      "question_snippet": "Хто є гарантом реалізації стратегічного курсу держави на набуття повноправного членства України в Європейському Союзі та",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "168": {
+      "orig_q_idx": 168,
+      "question_snippet": "Який орган при Президентові України є координаційним з питань національної безпеки і оборони?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "169": {
+      "orig_q_idx": 169,
+      "question_snippet": "Якими нормативно-правовими актами вводяться в дію рішення Ради національної безпеки і оборони України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "170": {
+      "orig_q_idx": 170,
+      "question_snippet": "Якою кількістю голосів народних депутатів ініціюється питання про усунення Президента України з поста в порядку імпічмен",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "171": {
+      "orig_q_idx": 171,
+      "question_snippet": "Хто формує склад місцевої державної адміністрації?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "172": {
+      "orig_q_idx": 172,
+      "question_snippet": "Що з переліченого не відноситься до повноважень місцевих державних адміністрацій?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "173": {
+      "orig_q_idx": 173,
+      "question_snippet": "Хто здійснює контроль за виконанням судового рішення відповідно до Конституції України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "174": {
+      "orig_q_idx": 174,
+      "question_snippet": "Хто здійснює захист від кримінального обвинувачення?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "175": {
+      "orig_q_idx": 175,
+      "question_snippet": "В якому випадку, згідно Конституції України, може бути подана конституційна скарга до Конституційного Суду України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "176": {
+      "orig_q_idx": 176,
+      "question_snippet": "Створення і функціонування яких збройних формувань на території України забороняється?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "177": {
+      "orig_q_idx": 177,
+      "question_snippet": "Яка освіта є обов’язковою в Україні?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "178": {
+      "orig_q_idx": 178,
+      "question_snippet": "Який рівень життя повинні забезпечувати пенсії, інші види соціальних виплат та допомоги?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "179": {
+      "orig_q_idx": 179,
+      "question_snippet": "Чи можуть бути скорочені державні і комунальні заклади охорони здоров’я?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "180": {
+      "orig_q_idx": 180,
+      "question_snippet": "Якими нормативно-правовими актами в Україні визначається порядок застосування мов?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "181": {
+      "orig_q_idx": 181,
+      "question_snippet": "Якими нормативно-правовими актами в Україні визначається правовий режим власності?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "182": {
+      "orig_q_idx": 182,
+      "question_snippet": "Якими нормативно-правовими актами в Україні визначається організація і діяльність органів виконавчої влади, основи держа",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "183": {
+      "orig_q_idx": 183,
+      "question_snippet": "Зазначте категорію осіб, використання праці яких на небезпечних для їх здоров’я роботах забороняється Конституцією?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "184": {
+      "orig_q_idx": 184,
+      "question_snippet": "Хто має право звертатися за захистом своїх прав до Уповноваженого Верховної Ради України з прав людини?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "185": {
+      "orig_q_idx": 185,
+      "question_snippet": "Який характер має юридична відповідальність особи відповідно до Конституції України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "186": {
+      "orig_q_idx": 186,
+      "question_snippet": "Чиїм обов’язком є захист Вітчизни, незалежності та територіальної цілісності України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "187": {
+      "orig_q_idx": 187,
+      "question_snippet": "Яка процедура оголошення стану війни і укладення миру згідно Конституції України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "188": {
+      "orig_q_idx": 188,
+      "question_snippet": "До чиєї компетенції відноситься здійснення помилування?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "189": {
+      "orig_q_idx": 189,
+      "question_snippet": "Хто може здійснювати вплив на суддю?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "190": {
+      "orig_q_idx": 190,
+      "question_snippet": "Хто розглядає скарги на рішення відповідного органу про притягнення до дисциплінарної відповідальності судді чи прокурор",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "191": {
+      "orig_q_idx": 191,
+      "question_snippet": "Хто ухвалює рішення про звільнення судді з посади?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "192": {
+      "orig_q_idx": 192,
+      "question_snippet": "Який орган вживає заходів щодо забезпечення незалежності суддів?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "193": {
+      "orig_q_idx": 193,
+      "question_snippet": "Які акти виносить Конституційний Суд України щодо офіційного тлумачення законів України?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "194": {
+      "orig_q_idx": 194,
+      "question_snippet": "Який акт надає Конституційний Суд України за зверненням Верховної Ради України щодо додержання конституційної процедури ",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "195": {
+      "orig_q_idx": 195,
+      "question_snippet": "Чим забезпечується рівність прав жінки і чоловіка?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "196": {
+      "orig_q_idx": 196,
+      "question_snippet": "Чи припустима в Україні цензура?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "197": {
+      "orig_q_idx": 197,
+      "question_snippet": "Що включає право громадян на соціальний захист відповідно до Конституції України?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "198": {
+      "orig_q_idx": 198,
+      "question_snippet": "Що таке професійна компетентність державного службовця?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "199": {
+      "orig_q_idx": 199,
+      "question_snippet": "Хто є керівником державної служби в державному органі?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "200": {
+      "orig_q_idx": 200,
+      "question_snippet": "Що таке рівнозначна посада на державній службі?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "201": {
+      "orig_q_idx": 201,
+      "question_snippet": "Яке право належить до майнових прав державних службовців?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "202": {
+      "orig_q_idx": 202,
+      "question_snippet": "Якими актами встановлюються обов’язки державного службовця?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "203": {
+      "orig_q_idx": 203,
+      "question_snippet": "Кого зобов’язаний повідомити державний службовець, якщо він отримав наказ (розпорядження), доручення від керівника вищог",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "204": {
+      "orig_q_idx": 204,
+      "question_snippet": "Хто утворює Комісію з питань вищого корпусу державної служби?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "205": {
+      "orig_q_idx": 205,
+      "question_snippet": "В якій формі має бути оформлений наказ (розпорядження) керівника або особи, яка виконує його обов’язки?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "206": {
+      "orig_q_idx": 206,
+      "question_snippet": "Що має зробити керівник у разі отримання вимоги державного службовця про надання письмового підтвердження наказу (розпор",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "207": {
+      "orig_q_idx": 207,
+      "question_snippet": "На що не має права державний службовець?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "208": {
+      "orig_q_idx": 208,
+      "question_snippet": "Що зобов’язаний зробити керівник державної служби у разі отримання від державного службовця скарги щодо порушення його п",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "209": {
+      "orig_q_idx": 209,
+      "question_snippet": "Яким загальним вимогам щодо стажу роботи повинна відповідати особа, яка претендує на зайняття посади державної служби ка",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "210": {
+      "orig_q_idx": 210,
+      "question_snippet": "Як здійснюється вступ громадянина України на державну службу?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "211": {
+      "orig_q_idx": 211,
+      "question_snippet": "З якого часу особа, яка вперше займає посаду державної служби, набуває статусу державного службовця?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "212": {
+      "orig_q_idx": 212,
+      "question_snippet": "На які вакантні посади державної служби може проводитись закритий конкурс?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "213": {
+      "orig_q_idx": 213,
+      "question_snippet": "Хто проводить конкурс на зайняття вакантної посади державної служби категорії “А”?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "214": {
+      "orig_q_idx": 214,
+      "question_snippet": "До якого державного органу має право оскаржити рішення конкурсної комісії кандидат, якого не визначено переможцем конкур",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "215": {
+      "orig_q_idx": 215,
+      "question_snippet": "До якого державного органу має право оскаржити рішення конкурсної комісії кандидат, якого не визначено переможцем конкур",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "216": {
+      "orig_q_idx": 216,
+      "question_snippet": "Коли відбувається складення Присяги державного службовця особою, яка вперше призначена на посаду державної служби?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "217": {
+      "orig_q_idx": 217,
+      "question_snippet": "У яких випадках при призначенні особи на посаду державної служби встановлення випробування є обов’язковим?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "218": {
+      "orig_q_idx": 218,
+      "question_snippet": "Скільки рангів встановлюється для державних службовців відповідно до Закону України “Про державну службу”?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "219": {
+      "orig_q_idx": 219,
+      "question_snippet": "Протягом якого часу після призначення присвоюються ранги державних службовців?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "220": {
+      "orig_q_idx": 220,
+      "question_snippet": "Коли присвоюється державному службовцю з урахуванням результатів оцінювання службової діяльності черговий ранг у межах в",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "221": {
+      "orig_q_idx": 221,
+      "question_snippet": "Протягом якого часу не присвоюється черговий ранг у межах відповідної категорії посад державному службовцю за результата",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "222": {
+      "orig_q_idx": 222,
+      "question_snippet": "У якому випадку державний службовець може бути позбавлений рангу?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "223": {
+      "orig_q_idx": 223,
+      "question_snippet": "У якому випадку не допускається переведення державного службовця і є обов’язковим проведення конкурсу?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "224": {
+      "orig_q_idx": 224,
+      "question_snippet": "Що не вважається зміною істотних умов державної служби?",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    },
+    "225": {
+      "orig_q_idx": 225,
+      "question_snippet": "Коли керівник письмово повідомляє державного службовця про зміну істотних умов служби?",
+      "wrong_count": 1,
+      "correct_streak": 0,
+      "last_answered": "2026-10-06"
+    },
+    "226": {
+      "orig_q_idx": 226,
+      "question_snippet": "Протягом якого періоду результати службової діяльності державних службовців підлягають оцінюванню для визначення якості ",
+      "wrong_count": 0,
+      "correct_streak": 1,
+      "last_answered": "2026-10-06"
+    }
+  }
+}
