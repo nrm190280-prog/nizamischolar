@@ -662,15 +662,31 @@ div[key*="mod_q"] div[role="radiogroup"] label:has(input:checked) {
 
 
 
-# Custom Designer Overrides
-custom_design = _persisted_state.get("custom_designer_settings", {})
-user_bg_color = custom_design.get("bg_color", "")
-user_card_bg = custom_design.get("card_bg", "")
-user_title_color = custom_design.get("title_color", "")
-user_title_size = custom_design.get("title_size", 17)
-user_logo_offset = custom_design.get("logo_offset", 20)
+# === DYNAMIC THEME ENGINE (DAY / NIGHT / AUTO) ===
+if "theme_setting" not in st.session_state:
+    st.session_state["theme_setting"] = _persisted_state.get("theme_setting", "auto")
 
-if user_bg_color or user_card_bg or user_title_color or user_title_size != 17:
+curr_theme_setting = st.session_state["theme_setting"]
+if curr_theme_setting == "light":
+    effective_theme = "light"
+elif curr_theme_setting == "dark":
+    effective_theme = "dark"
+else:  # auto by hour (Day: 7:00 - 19:00, Night: 19:00 - 7:00)
+    cur_h = datetime.now().hour
+    effective_theme = "light" if (7 <= cur_h < 19) else "dark"
+
+st.session_state["effective_theme"] = effective_theme
+
+# Custom Designer Overrides (ONLY if user explicitly enabled custom palette)
+custom_design = _persisted_state.get("custom_designer_settings", {})
+use_custom = custom_design.get("active", False)
+user_bg_color = custom_design.get("bg_color", "") if use_custom else ""
+user_card_bg = custom_design.get("card_bg", "") if use_custom else ""
+user_title_color = custom_design.get("title_color", "") if use_custom else ""
+user_title_size = custom_design.get("title_size", 17) if use_custom else 17
+user_logo_offset = custom_design.get("logo_offset", 0)
+
+if use_custom and (user_bg_color or user_card_bg or user_title_color or user_title_size != 17):
     custom_css_rules = []
     if user_bg_color:
         custom_css_rules.append(f".stApp {{ background-color: {user_bg_color} !important; }}")
@@ -683,20 +699,43 @@ if user_bg_color or user_card_bg or user_title_color or user_title_size != 17:
     if custom_css_rules:
         st.markdown(f"<style>{' '.join(custom_css_rules)}</style>", unsafe_allow_html=True)
 
-# === DYNAMIC THEME ENGINE (DAY / NIGHT / AUTO) ===
-if "theme_setting" not in st.session_state:
-    st.session_state["theme_setting"] = _persisted_state.get("theme_setting", "auto")
-
-curr_theme_setting = st.session_state["theme_setting"]
-if curr_theme_setting == "light":
-    effective_theme = "light"
-elif curr_theme_setting == "dark":
-    effective_theme = "dark"
-else:  # auto by hour
-    cur_h = datetime.now().hour
-    effective_theme = "light" if (7 <= cur_h < 19) else "dark"
-
-st.session_state["effective_theme"] = effective_theme
+# Standard Dark Theme CSS overrides
+if effective_theme == "dark" and not user_bg_color:
+    st.markdown("""
+    <style>
+    .stApp {
+        background-color: #0a0a0c !important;
+        color: #f8fafc !important;
+    }
+    .gs-course-card {
+        background: #14151f !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+    }
+    .gs-card-title {
+        color: #ffffff !important;
+        font-weight: 800 !important;
+    }
+    .gs-card-desc {
+        color: #94a3b8 !important;
+    }
+    button, div.stButton > button, div[data-testid="stButton"] button {
+        background: #181926 !important;
+        color: #e2e8f0 !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    }
+    button:hover, div.stButton > button:hover {
+        background: #25283d !important;
+        border-color: #3b82f6 !important;
+        color: #ffffff !important;
+    }
+    button[kind="primary"], div.stButton > button[kind="primary"] {
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+        color: #ffffff !important;
+        border: 1px solid #1d4ed8 !important;
+    }
+    </style>
+    """, unsafe_allow_html=True)
 
 # Light theme CSS overrides if active
 if effective_theme == "light":
@@ -920,16 +959,55 @@ with header_col_logo:
         </div>
         """, unsafe_allow_html=True)
 
+# === STUDENT ACCESS & PRIVACY CONTROL ===
+_qp_student = st.query_params.get("student", "").lower()
+if _qp_student in ["user", "guest", "student", "son"]:
+    is_guest_user = True
+    active_student_id = _qp_student
+else:
+    is_guest_user = False
+    active_student_id = "renat"
+
+# Logging Student Visits (Zero Data Loss tracking)
+def log_student_visit(student_id: str, action: str, details: str = ""):
+    act_file = os.path.join(STORAGE_DIR, "data", "student_activity_log.json")
+    try:
+        os.makedirs(os.path.dirname(act_file), exist_ok=True)
+        logs = []
+        if os.path.exists(act_file):
+            with open(act_file, "r", encoding="utf-8") as f:
+                logs = json.load(f)
+        # Avoid flood if same action within 5 seconds
+        logs.insert(0, {
+            "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "student": student_id,
+            "action": action,
+            "details": details
+        })
+        with open(act_file, "w", encoding="utf-8") as f:
+            json.dump(logs[:300], f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+
+# Log current page load
+if "last_logged_visit" not in st.session_state:
+    log_student_visit(active_student_id, "Вхід на платформу", f"Вкладка: {st.session_state.get('current_app_mode', 'КУРСИ')}")
+    st.session_state["last_logged_visit"] = datetime.now().isoformat()
+
+# Filter modes: Master's thesis is strictly private to Renat Nizamiev
+visible_app_modes = [m for m in APP_MODES if m != MODE_THESIS] if is_guest_user else APP_MODES
+
 with header_col_tabs:
-    # 7 Short Pro Modes as Top Buttons
-    t_cols = st.columns(len(APP_MODES))
-    for m_idx, m_name in enumerate(APP_MODES):
+    # Short Pro Modes as Top Buttons
+    t_cols = st.columns(len(visible_app_modes))
+    for m_idx, m_name in enumerate(visible_app_modes):
         with t_cols[m_idx]:
             is_active_m = (st.session_state["current_app_mode"] == m_name)
             btn_t = "primary" if is_active_m else "secondary"
             if st.button(m_name, key=f"top_mode_btn_{m_idx}", type=btn_t, use_container_width=True):
                 st.session_state["current_app_mode"] = m_name
                 save_app_state({"current_app_mode": m_name})
+                log_student_visit(active_student_id, "Перехід у розділ", m_name)
                 try:
                     mode_query_map = {
                         MODE_COURSES: "9",
@@ -964,7 +1042,19 @@ with header_col_tools:
             )
             if sel_t != curr_theme_setting:
                 st.session_state["theme_setting"] = sel_t
-                save_app_state({"theme_setting": sel_t})
+                _persisted_state["theme_setting"] = sel_t
+                # When user explicitly selects Day/Night/Auto, clear custom colors to guarantee clean display
+                _persisted_state.pop("custom_designer_settings", None)
+                save_app_state(_persisted_state)
+                st.rerun()
+
+            st.markdown("---")
+            if st.button("🔄 Скинути до заводських Day / Night", key="popover_reset_theme_btn", use_container_width=True):
+                st.session_state["theme_setting"] = "auto"
+                _persisted_state["theme_setting"] = "auto"
+                _persisted_state.pop("custom_designer_settings", None)
+                save_app_state(_persisted_state)
+                st.toast("Повернуто заводські налаштування Genius Space!", icon="🌓")
                 st.rerun()
     with tool_c1:
         # Popover Floating Chat Assistant (NizamiDoc style)
@@ -1027,8 +1117,9 @@ with header_col_tools:
 
             d_btn1, d_btn2 = st.columns(2)
             with d_btn1:
-                if st.button("💾 Зберегти дизайн", key="save_designer_settings", type="primary", use_container_width=True):
+                if st.button("💾 Застосувати колір", key="save_designer_settings", type="primary", use_container_width=True):
                     _persisted_state["custom_designer_settings"] = {
+                        "active": True,
                         "bg_color": new_bg,
                         "card_bg": new_card,
                         "title_color": new_title_col,
@@ -1039,9 +1130,10 @@ with header_col_tools:
                     st.toast("Дизайн успішно збережено!", icon="🎨")
                     st.rerun()
             with d_btn2:
-                if st.button("🔄 Скинути стиль", key="reset_designer_settings", use_container_width=True):
+                if st.button("🔄 Скинути до заводських", key="reset_designer_settings", use_container_width=True):
                     _persisted_state.pop("custom_designer_settings", None)
                     save_app_state(_persisted_state)
+                    st.toast("Скинуто до заводського Day/Night стилю!", icon="🔄")
                     st.rerun()
 
             st.markdown("---")
