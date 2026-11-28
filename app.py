@@ -927,22 +927,67 @@ with header_col_logo:
         try:
             with open(logo_scholar_path, "rb") as lf:
                 b64_sc = base64.b64encode(lf.read()).decode("utf-8")
-            # In light theme, clean seamless transparent logo without any box or shadow.
-            # Aligned strictly to the right edge with a clean gap before the 'КУРСИ' button.
-            if effective_theme == "light":
-                logo_html = f"""
-                <div style="display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; margin-left: {user_logo_offset}px;">
-                    <img src="data:image/png;base64,{b64_sc}" style="height: 42px; display: block; object-fit: contain;">
+            # Interactive Draggable & Resizable Logo directly with Mouse!
+            logo_html = f"""
+            <div id="nizami-interactive-logo" style="display: flex; align-items: center; justify-content: flex-end; position: relative; padding-right: 8px;">
+                <div id="logo-drag-wrapper" title="🖱️ Затисніть мишкою, щоб пересунути. Потягніть за правий нижній кут, щоб змінити розмір!" style="cursor: grab; display: inline-flex; align-items: center; justify-content: center; position: relative; resize: both; overflow: hidden; height: 42px; min-height: 24px; max-height: 85px; min-width: 60px; max-width: 260px; user-select: none;">
+                    <img id="logo-img" src="data:image/png;base64,{b64_sc}" style="height: 100%; width: 100%; object-fit: contain; pointer-events: none; display: block;">
                 </div>
-                """
-            else:
-                logo_html = f"""
-                <div style="display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; margin-left: {user_logo_offset}px;">
-                    <div style="background: rgba(255, 255, 255, 0.95); border-radius: 8px; padding: 2px 8px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.35);">
-                        <img src="data:image/png;base64,{b64_sc}" style="height: 38px; display: block; object-fit: contain;">
-                    </div>
-                </div>
-                """
+            </div>
+            <script>
+            (function() {{
+                const el = document.getElementById('logo-drag-wrapper');
+                if (!el) return;
+                
+                // Restore saved drag offset and size from localStorage
+                try {{
+                    const savedX = localStorage.getItem('ns_logo_offset_x');
+                    const savedH = localStorage.getItem('ns_logo_height');
+                    if (savedX) el.style.transform = `translateX(${{savedX}}px)`;
+                    if (savedH) el.style.height = `${{savedH}}px`;
+                }} catch (e) {{}}
+                
+                let isDragging = false;
+                let startX = 0;
+                let currentX = 0;
+                try {{
+                    currentX = parseInt(localStorage.getItem('ns_logo_offset_x') || '0', 10);
+                }} catch(e) {{}}
+                
+                el.addEventListener('mousedown', function(e) {{
+                    const rect = el.getBoundingClientRect();
+                    // If clicking bottom-right corner resize handle, allow native resize
+                    if (e.clientX > rect.right - 18 && e.clientY > rect.bottom - 18) {{
+                        return;
+                    }}
+                    isDragging = true;
+                    startX = e.clientX - currentX;
+                    el.style.cursor = 'grabbing';
+                    e.preventDefault();
+                }});
+                
+                window.addEventListener('mousemove', function(e) {{
+                    if (!isDragging) return;
+                    currentX = e.clientX - startX;
+                    el.style.transform = `translateX(${{currentX}}px)`;
+                    try {{
+                        localStorage.setItem('ns_logo_offset_x', currentX);
+                    }} catch (e) {{}}
+                }});
+                
+                window.addEventListener('mouseup', function() {{
+                    if (isDragging) {{
+                        isDragging = false;
+                        el.style.cursor = 'grab';
+                    }}
+                    try {{
+                        const h = el.offsetHeight;
+                        if (h >= 24) localStorage.setItem('ns_logo_height', h);
+                    }} catch(e) {{}}
+                }});
+            }})();
+            </script>
+            """
             st.markdown(logo_html, unsafe_allow_html=True)
         except Exception:
             st.markdown("""
@@ -1103,37 +1148,46 @@ with header_col_tools:
             st.markdown("---")
             st.markdown("---")
             st.markdown("##### 🎨 Режим Дизайнера (Live Editor)")
-            st.caption("Змінюйте кольори, розміри шрифтів та відступи наживо:")
+            st.caption("Керуйте кольорами окремо для Дня та Ночі, або скиньте до заводського стилю:")
             
-            d_col1, d_col2 = st.columns(2)
-            with d_col1:
-                new_bg = st.color_picker("Колір фону сторінки:", value=user_bg_color or ("#f8fafc" if effective_theme == "light" else "#0a0a0c"), key="designer_bg_pick")
-                new_title_col = st.color_picker("Колір назв курсів:", value=user_title_color or ("#0f172a" if effective_theme == "light" else "#ffffff"), key="designer_title_col_pick")
-            with d_col2:
-                new_card = st.color_picker("Колір карток:", value=user_card_bg or ("#ffffff" if effective_theme == "light" else "#14151f"), key="designer_card_pick")
-                new_sz = st.slider("Розмір назви (px):", min_value=13, max_value=24, value=int(user_title_size), key="designer_title_sz_slider")
+            designer_theme_tab1, designer_theme_tab2 = st.tabs(["☀️ Денна тема", "🌙 Нічна тема"])
+            with designer_theme_tab1:
+                st.caption("Налаштування відображення вдень (Light Mode):")
+                day_bg = st.color_picker("Фон сторінки (День):", value="#f8fafc", key="day_bg_picker")
+                day_card = st.color_picker("Фон карток (День):", value="#ffffff", key="day_card_picker")
+                day_title = st.color_picker("Колір тексту (День):", value="#0f172a", key="day_title_picker")
+                
+            with designer_theme_tab2:
+                st.caption("Налаштування відображення вночі (Dark Mode):")
+                night_bg = st.color_picker("Фон сторінки (Ніч):", value="#0a0a0c", key="night_bg_picker")
+                night_card = st.color_picker("Фон карток (Ніч):", value="#14151f", key="night_card_picker")
+                night_title = st.color_picker("Колір тексту (Ніч):", value="#ffffff", key="night_title_picker")
 
-            new_logo_off = st.slider("Зсув логотипа праворуч (px):", min_value=0, max_value=60, value=int(user_logo_offset), key="designer_logo_off_slider")
+            new_sz = st.slider("Розмір назви курсу (px):", min_value=13, max_value=24, value=17, key="designer_title_sz_slider")
 
             d_btn1, d_btn2 = st.columns(2)
             with d_btn1:
                 if st.button("💾 Застосувати колір", key="save_designer_settings", type="primary", use_container_width=True):
+                    active_bg = day_bg if effective_theme == "light" else night_bg
+                    active_card = day_card if effective_theme == "light" else night_card
+                    active_title = day_title if effective_theme == "light" else night_title
                     _persisted_state["custom_designer_settings"] = {
                         "active": True,
-                        "bg_color": new_bg,
-                        "card_bg": new_card,
-                        "title_color": new_title_col,
-                        "title_size": new_sz,
-                        "logo_offset": new_logo_off
+                        "bg_color": active_bg,
+                        "card_bg": active_card,
+                        "title_color": active_title,
+                        "title_size": new_sz
                     }
                     save_app_state(_persisted_state)
-                    st.toast("Дизайн успішно збережено!", icon="🎨")
+                    st.toast("Дизайн збережено для поточної теми!", icon="🎨")
                     st.rerun()
             with d_btn2:
                 if st.button("🔄 Скинути до заводських", key="reset_designer_settings", use_container_width=True):
                     _persisted_state.pop("custom_designer_settings", None)
+                    _persisted_state["theme_setting"] = "auto"
+                    st.session_state["theme_setting"] = "auto"
                     save_app_state(_persisted_state)
-                    st.toast("Скинуто до заводського Day/Night стилю!", icon="🔄")
+                    st.toast("Скинуто до заводського стилю Genius Space!", icon="🔄")
                     st.rerun()
 
             st.markdown("---")
