@@ -4,6 +4,7 @@ Main Streamlit Application with Multi-Project Dashboard, GovPrep AI Simulator, S
 """
 
 import streamlit as st
+import streamlit.components.v1 as components
 import os
 import re
 import io
@@ -926,7 +927,7 @@ if "current_app_mode" not in st.session_state:
         st.session_state["current_app_mode"] = MODE_COURSES
 
 # Render Top Studio Header (Exact logo alignment right next to mode buttons)
-header_col_logo, header_col_tabs, header_col_tools = st.columns([1.9, 6.9, 1.2], gap="small")
+header_col_logo, header_col_tabs, header_col_tools = st.columns([1.5, 7.3, 1.2], gap="small")
 
 with header_col_logo:
     if effective_theme == "dark":
@@ -941,10 +942,10 @@ with header_col_logo:
         try:
             with open(logo_scholar_path, "rb") as lf:
                 b64_sc = base64.b64encode(lf.read()).decode("utf-8")
-            # Dynamic Logo with live position and size, perfectly aligned to top button bar center
+            # Dynamic Logo with live position and size, aligned strictly to the LEFT over the filter bar
             logo_html = f"""
-            <div style="display: flex; align-items: center; justify-content: flex-end; height: 34px; padding-right: 8px; margin-left: {user_logo_offset}px;">
-                <img src="data:image/png;base64,{b64_sc}" style="height: {user_logo_height}px; max-height: 55px; width: auto; display: block; object-fit: contain;">
+            <div style="display: flex; align-items: center; justify-content: flex-start; height: 34px; padding-left: 0px; margin-left: {user_logo_offset}px;">
+                <img src="data:image/png;base64,{b64_sc}" style="height: {user_logo_height}px; max-height: 52px; width: auto; display: block; object-fit: contain;">
             </div>
             """
             st.markdown(logo_html, unsafe_allow_html=True)
@@ -4464,6 +4465,16 @@ with content_container:
                 except Exception:
                     pass
 
+            # Load Google Drive File IDs for Seamless In-App Iframe Streaming (Zero External Redirects)
+            gdrive_fids_file = os.path.join(os.path.dirname(__file__), "courses_meta", "all_lessons_file_ids.json")
+            gdrive_file_ids = {}
+            if os.path.exists(gdrive_fids_file):
+                try:
+                    with open(gdrive_fids_file, "r", encoding="utf-8") as gff:
+                        gdrive_file_ids = json.load(gff)
+                except Exception:
+                    pass
+
             GDRIVE_COURSE_LINKS = {
                 "SMM": "https://drive.google.com/drive/folders/1HALjXZm5Yo3ZbXZqBFG36fTye6F-kZZ5",
                 "English_for_Freelancers": "https://drive.google.com/drive/folders/1MPHHDMSCjin9mLq_Ut6OTIVS4_iVvclV",
@@ -4704,20 +4715,20 @@ with content_container:
                     if "gs_active_module" not in st.session_state or st.session_state["gs_active_module"] not in mod_keys:
                         st.session_state["gs_active_module"] = mod_keys[0]
 
-                    # Module Dropdown Selector
-                    st.markdown("<h4 style='color: #e2e8f0; margin: 16px 0 8px 0;'>📚 Оберіть навчальний блок (модуль):</h4>", unsafe_allow_html=True)
-                    sel_mod = st.selectbox(
-                        "Блок навчання",
-                        options=mod_keys,
-                        index=mod_keys.index(st.session_state["gs_active_module"]),
-                        format_func=lambda x: f"📁 {x} ({len(course_modules[x])} уроків)",
-                        label_visibility="collapsed",
-                        key="gs_mod_select"
-                    )
-                    if sel_mod != st.session_state["gs_active_module"]:
-                        st.session_state["gs_active_module"] = sel_mod
-                        st.session_state["gs_active_lesson_path"] = None
-                        st.rerun()
+                    # Module Navigation: Visual Block Buttons with numbers
+                    st.markdown("<h4 style='color: #e2e8f0; margin: 18px 0 10px 0;'>📚 Оберіть навчальний блок (модуль):</h4>", unsafe_allow_html=True)
+                    n_bcols = min(len(mod_keys), 5)
+                    b_cols = st.columns(n_bcols)
+                    for b_idx, m_k in enumerate(mod_keys):
+                        is_m_active = (m_k == active_mod)
+                        btn_m_style = "primary" if is_m_active else "secondary"
+                        short_m_name = m_k.replace("Модуль", "Блок").replace("№", "").strip()
+                        with b_cols[b_idx % n_bcols]:
+                            if st.button(f"📁 {short_m_name}\n({len(course_modules[m_k])} ур.)", key=f"block_select_btn_{b_idx}", type=btn_m_style, use_container_width=True):
+                                st.session_state["gs_active_module"] = m_k
+                                st.session_state["gs_active_lesson_path"] = None
+                                st.session_state["gs_active_lesson_fname"] = None
+                                st.rerun()
 
                     # Current module's lessons
                     active_mod = st.session_state["gs_active_module"]
@@ -4729,89 +4740,78 @@ with content_container:
 
                     active_lesson_path = st.session_state["gs_active_lesson_path"]
                     current_lesson_filenames = [lp for _, lp in current_lessons]
-                    curr_idx = current_lesson_filenames.index(active_lesson_path) if active_lesson_path in current_lesson_filenames else 0
+                    curr_idx = 0
+                    if active_lesson_path:
+                        for idx_l, (fn_l, fp_l) in enumerate(current_lessons):
+                            if fp_l == active_lesson_path or fn_l == active_lesson_path or fn_l == st.session_state.get("gs_active_lesson_fname"):
+                                curr_idx = idx_l
+                                break
                     active_lesson_path = current_lessons[curr_idx][1] if current_lessons else None
+                    cur_filename = current_lessons[curr_idx][0] if current_lessons else "Урок"
+                    cur_clean_title = cur_filename.replace(".mp4", "").replace(".mov", "").replace(".mkv", "")
 
-                    # --- ACTIVE LESSON PLAYER (FULL WIDTH) ---
+                    # --- ACTIVE LESSON IN-APP VIDEO PLAYER (ZERO REDIRECTS TO GDRIVE) ---
+                    cur_file_id = gdrive_file_ids.get(cur_course, {}).get(cur_filename)
+                    if not cur_file_id:
+                        direct_l = gdrive_direct_lessons.get(cur_course, {}).get(cur_filename, "")
+                        if "/file/d/" in direct_l:
+                            cur_file_id = direct_l.split("/file/d/")[1].split("/")[0]
+
+                    st.markdown(f"""
+                    <div class="gs-player-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <span style="color: #3b82f6; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">📍 УРОК {curr_idx + 1} з {len(current_lessons)}</span>
+                            <span style="background: #10b981; color: #ffffff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">▶ Зараз увімкнено</span>
+                        </div>
+                        <h3 style="margin: 0 0 6px 0; color: #ffffff; font-size: 19px; line-height: 1.3;">{cur_clean_title}</h3>
+                        <div style="color: #94a3b8; font-size: 12px;">
+                            Блок: <strong>{active_mod}</strong> · Відео запускається прямо на платформі NizamiScholar
+                        </div>
+                    </div>
+                    """, unsafe_allow_html=True)
+
                     if active_lesson_path and os.path.exists(active_lesson_path):
-                        cur_filename = os.path.basename(active_lesson_path)
-                        cur_clean_title = cur_filename.replace(".mp4", "").replace(".mov", "").replace(".mkv", "")
-                        cur_size_mb = os.path.getsize(active_lesson_path) / (1024**2)
-
-                        st.markdown(f"""
-                        <div class="gs-player-card">
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                                <span style="color: #f97316; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">📍 УРОК {curr_idx + 1} з {len(current_lessons)}</span>
-                                <span style="background: #10b981; color: #ffffff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">▶ Зараз увімкнено (HD 720p)</span>
-                            </div>
-                            <h3 style="margin: 0 0 6px 0; color: #ffffff; font-size: 19px; line-height: 1.3;">{cur_clean_title}</h3>
-                            <div style="color: #64748b; font-size: 12px;">
-                                Модуль: {active_mod} · Обсяг: {cur_size_mb:.1f} MB · Локальний перегляд
-                            </div>
-                        </div>
-                        """, unsafe_allow_html=True)
-
-                        # Video player centered full-width
                         st.video(active_lesson_path)
+                    elif cur_file_id:
+                        preview_url = f"https://drive.google.com/file/d/{cur_file_id}/preview"
+                        components.iframe(preview_url, height=520, scrolling=False)
                     else:
-                        cur_filename = current_lessons[curr_idx][0] if current_lessons else "Урок"
-                        cur_clean_title = cur_filename.replace(".mp4", "").replace(".mov", "").replace(".mkv", "")
+                        st.info(f"⏳ Відеофайл «{cur_clean_title}» синхронізується з хмарою. Зачекайте завершення передачі.")
 
-                        st.markdown(f"""
-                        <div class="gs-player-card">
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                                <span style="color: #3b82f6; font-size: 11px; font-weight: 700; text-transform: uppercase;">📍 УРОК {curr_idx + 1} з {len(current_lessons)}</span>
-                                <span style="background: #2563eb; color: #ffffff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">☁️ Хмарний доступ (Google Диск)</span>
-                            </div>
-                            <h3 style="margin: 0 0 6px 0; color: #ffffff; font-size: 19px;">{cur_clean_title}</h3>
-                            <div style="color: #94a3b8; font-size: 13px; line-height: 1.5; margin-top: 6px;">
-                                Модуль: <strong>{active_mod}</strong> · Відеофайл синхронізовано з Google Диском.
-                            </div>
-                        </div>
-                        """, unsafe_allow_html=True)
+                    # Manual Navigation Controls (Previous / Next)
+                    ctrl_col1, ctrl_col2, ctrl_col3 = st.columns([2, 2, 2])
+                    with ctrl_col1:
+                        has_prev = curr_idx > 0
+                        if st.button("⏮ Попередній урок", disabled=not has_prev, use_container_width=True, key="btn_prev_lesson"):
+                            st.session_state["gs_active_lesson_path"] = current_lessons[curr_idx - 1][1] or current_lessons[curr_idx - 1][0]
+                            st.session_state["gs_active_lesson_fname"] = current_lessons[curr_idx - 1][0]
+                            st.rerun()
 
-                        mod_gdrive_url = gdrive_modules.get(cur_course, {}).get(active_mod) or GDRIVE_COURSE_LINKS.get(cur_course, GDRIVE_MAIN_FOLDER)
-                        cur_direct_url = gdrive_direct_lessons.get(cur_course, {}).get(cur_filename)
-                        c_gd1, c_gd2 = st.columns([1.5, 1.0])
-                        with c_gd1:
-                            if cur_direct_url:
-                                st.link_button(f"▶ Дивитися відео уроку онлайн", cur_direct_url, type="primary", use_container_width=True)
-                            else:
-                                st.link_button(f"🎬 Папка «{active_mod}» на Google Диску", mod_gdrive_url, type="primary", use_container_width=True)
-                        with c_gd2:
-                            st.link_button("📂 Усі модулі курсу на Диску", GDRIVE_COURSE_LINKS.get(cur_course, GDRIVE_MAIN_FOLDER), type="secondary", use_container_width=True)
-
-                        # Manual Navigation Controls (Zero Autoplay to prevent falling asleep)
-                        ctrl_col1, ctrl_col2, ctrl_col3 = st.columns([2, 2, 2])
-                        with ctrl_col1:
-                            has_prev = curr_idx > 0
-                            if st.button("⏮ Попередній", disabled=not has_prev, use_container_width=True, key="btn_prev_lesson"):
-                                st.session_state["gs_active_lesson_path"] = current_lessons[curr_idx - 1][1]
-                                st.rerun()
-
-                        with ctrl_col2:
+                    with ctrl_col2:
+                        if active_lesson_path and os.path.exists(active_lesson_path):
                             if st.button("🖥 QuickTime", use_container_width=True, key="btn_open_qt"):
                                 subprocess.Popen(["open", "-a", "QuickTime Player", active_lesson_path])
                                 st.toast("Файл відкрито у QuickTime Player", icon="▶️")
 
-                        with ctrl_col3:
-                            has_next = curr_idx < len(current_lessons) - 1
-                            if st.button("Наступний ⏭", disabled=not has_next, type="primary", use_container_width=True, key="btn_next_lesson"):
-                                st.session_state["gs_active_lesson_path"] = current_lessons[curr_idx + 1][1]
-                                st.rerun()
+                    with ctrl_col3:
+                        has_next = curr_idx < len(current_lessons) - 1
+                        if st.button("Наступний урок ⏭", disabled=not has_next, type="primary", use_container_width=True, key="btn_next_lesson"):
+                            st.session_state["gs_active_lesson_path"] = current_lessons[curr_idx + 1][1] or current_lessons[curr_idx + 1][0]
+                            st.session_state["gs_active_lesson_fname"] = current_lessons[curr_idx + 1][0]
+                            st.rerun()
 
-                    # --- LESSONS LIST UNDER PLAYER ---
+                    # --- LESSONS LIST UNDER PLAYER (WITH INSTANT IN-APP PLAY BUTTON) ---
                     st.markdown("<h4 style='color: #e2e8f0; margin: 24px 0 12px 0;'>📑 Список уроків поточного блоку:</h4>", unsafe_allow_html=True)
 
                     for l_idx, (fname, fpath) in enumerate(current_lessons):
                         clean_title = fname.replace(".mp4", "").replace(".mov", "").replace(".mkv", "")
                         sz_m = os.path.getsize(fpath) / (1024**2) if os.path.exists(fpath) else 0
-                        is_curr = (fpath == active_lesson_path)
+                        is_curr = (l_idx == curr_idx)
 
                         with st.container():
                             c_card1, c_card2, c_card3 = st.columns([0.6, 5.0, 1.4])
                             with c_card1:
-                                badge_bg = "#3b82f6" if is_curr else "#27272a"
+                                badge_bg = "#10b981" if is_curr else "#27272a"
                                 badge_color = "#ffffff" if is_curr else "#a1a1aa"
                                 st.markdown(f"""
                                 <div style="background: {badge_bg}; color: {badge_color}; font-weight: 700; font-size: 13px; text-align: center; padding: 8px 0; border-radius: 8px; margin-top: 4px;">
@@ -4822,23 +4822,19 @@ with content_container:
                             with c_card2:
                                 if is_curr:
                                     st.markdown(f"<div style='color: #10b981; font-weight: 700; font-size: 15px;'>▶ {clean_title}</div>", unsafe_allow_html=True)
-                                    st.caption(f"💾 {sz_m:.1f} MB · Зараз у плеєрі")
+                                    st.caption(f"📺 Зараз увімкнено у відеоплеєрі вгорі")
                                 else:
                                     st.markdown(f"<div style='color: #e2e8f0; font-weight: 500; font-size: 15px;'>{clean_title}</div>", unsafe_allow_html=True)
-                                    st.caption(f"💾 {sz_m:.1f} MB · Натисніть праворуч для запуску")
+                                    st.caption(f"🎬 Натисніть «Запустити відео» праворуч для старту")
 
                             with c_card3:
-                                mod_gdrive_url = gdrive_modules.get(cur_course, {}).get(active_mod) or GDRIVE_COURSE_LINKS.get(cur_course, GDRIVE_MAIN_FOLDER)
-                                lesson_direct_url = gdrive_direct_lessons.get(cur_course, {}).get(fname) or mod_gdrive_url
-                                if fpath and os.path.exists(fpath):
-                                    if is_curr:
-                                        st.button("В ефірі ✓", key=f"active_btn_{l_idx}", disabled=True, use_container_width=True)
-                                    else:
-                                        if st.button("Увімкнути", key=f"watch_btn_{l_idx}", type="secondary", use_container_width=True):
-                                            st.session_state["gs_active_lesson_path"] = fpath
-                                            st.rerun()
+                                if is_curr:
+                                    st.button("В ефірі ✓", key=f"active_btn_{l_idx}", disabled=True, use_container_width=True)
                                 else:
-                                    st.link_button("▶ Дивитися", lesson_direct_url, type="primary", use_container_width=True, key=f"gdrive_lesson_btn_{l_idx}")
+                                    if st.button("▶ Запустити відео", key=f"play_lesson_btn_{l_idx}", type="primary", use_container_width=True):
+                                        st.session_state["gs_active_lesson_path"] = fpath or fname
+                                        st.session_state["gs_active_lesson_fname"] = fname
+                                        st.rerun()
 
                     # --- COURSE MATERIALS & NOTES ACCORDION ---
                     if notes_dict:
