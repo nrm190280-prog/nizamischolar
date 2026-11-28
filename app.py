@@ -998,6 +998,55 @@ def log_student_visit(student_id: str, action: str, details: str = ""):
     except Exception:
         pass
 
+# --- STUDENT PROGRESS & WATCH HISTORY (ZERO DATA LOSS RESUME) ---
+def load_student_progress(student_id: str) -> Dict[str, Any]:
+    p_file = os.path.join(STORAGE_DIR, "data", f"student_progress_{student_id}.json")
+    if os.path.exists(p_file):
+        try:
+            with open(p_file, "r", encoding="utf-8") as pf:
+                return json.load(pf)
+        except Exception:
+            pass
+    return _persisted_state.get(f"student_progress_{student_id}", {})
+
+def save_student_progress(student_id: str, course: str, module: str, lesson_fname: str, mark_as_watched: bool = False):
+    p_file = os.path.join(STORAGE_DIR, "data", f"student_progress_{student_id}.json")
+    prog = load_student_progress(student_id)
+    prog["last_updated"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    prog["last_course"] = course
+    prog["last_module"] = module
+    prog["last_lesson_name"] = lesson_fname
+    prog.setdefault("completed_lessons", {})
+    prog["completed_lessons"].setdefault(course, [])
+    if mark_as_watched and lesson_fname and lesson_fname not in prog["completed_lessons"][course]:
+        prog["completed_lessons"][course].append(lesson_fname)
+    try:
+        os.makedirs(os.path.dirname(p_file), exist_ok=True)
+        with open(p_file, "w", encoding="utf-8") as pf:
+            json.dump(prog, pf, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+    _persisted_state[f"student_progress_{student_id}"] = prog
+    save_app_state({f"student_progress_{student_id}": prog})
+
+def toggle_lesson_completion(student_id: str, course: str, lesson_fname: str):
+    prog = load_student_progress(student_id)
+    prog.setdefault("completed_lessons", {})
+    prog["completed_lessons"].setdefault(course, [])
+    if lesson_fname in prog["completed_lessons"][course]:
+        prog["completed_lessons"][course].remove(lesson_fname)
+    else:
+        prog["completed_lessons"][course].append(lesson_fname)
+    p_file = os.path.join(STORAGE_DIR, "data", f"student_progress_{student_id}.json")
+    try:
+        os.makedirs(os.path.dirname(p_file), exist_ok=True)
+        with open(p_file, "w", encoding="utf-8") as pf:
+            json.dump(prog, pf, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+    _persisted_state[f"student_progress_{student_id}"] = prog
+    save_app_state({f"student_progress_{student_id}": prog})
+
 # Log current page load
 if "last_logged_visit" not in st.session_state:
     log_student_visit(active_student_id, "Вхід на платформу", f"Вкладка: {st.session_state.get('current_app_mode', 'КУРСИ')}")
@@ -4569,6 +4618,47 @@ with content_container:
             # VIEW A: GENIUS SPACE CATALOG (CENTERED GRID OF BIG VISUAL CARDS)
             # ================================================================
             if st.session_state["gs_selected_course"] is None or st.session_state["gs_selected_course"] not in course_map:
+                # --- SMART RESUME PLAYBACK BANNER ---
+                student_prog = load_student_progress(active_student_id)
+                last_c = student_prog.get("last_course")
+                last_m = student_prog.get("last_module")
+                last_l = student_prog.get("last_lesson_name")
+
+                if last_c and last_l and not st.session_state.get("dismiss_resume_banner"):
+                    c_meta = COURSE_META_INFO.get(last_c, {"title": last_c})
+                    clean_last_l = last_l.replace(".mp4", "").replace(".mov", "").replace(".mkv", "")
+                    
+                    st.markdown(f"""
+                    <div style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.22) 0%, rgba(30, 27, 75, 0.75) 100%); 
+                                border: 1.5px solid #3b82f6; border-radius: 12px; padding: 14px 18px; margin-bottom: 16px;
+                                box-shadow: 0 4px 20px rgba(37, 99, 235, 0.2);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                            <span style="color: #60a5fa; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🎬 Продовжити навчання з місця зупинки?</span>
+                            <span style="color: #94a3b8; font-size: 11px;">📍 Останній перегляд: {student_prog.get('last_updated', '')}</span>
+                        </div>
+                        <div style="color: #ffffff; font-size: 16px; font-weight: 800; margin-bottom: 2px;">
+                            {c_meta['title']} ➔ <span style="color: #38bdf8;">{clean_last_l}</span>
+                        </div>
+                        <div style="color: #cbd5e1; font-size: 12px;">
+                            Блок: <strong>{last_m or 'Основний'}</strong> · Ви зупинилися на цьому уроці
+                        </div>
+                    </div>
+                    """, unsafe_allow_html=True)
+                    
+                    res_col1, res_col2 = st.columns([1.6, 1.0])
+                    with res_col1:
+                        if st.button(f"▶ Продовжити перегляд «{clean_last_l[:32]}...»", key="btn_resume_playback", type="primary", use_container_width=True):
+                            st.session_state["gs_selected_course"] = last_c
+                            st.query_params["course"] = last_c
+                            st.session_state["gs_active_module"] = last_m
+                            st.session_state["gs_active_lesson_fname"] = last_l
+                            st.session_state["gs_active_lesson_path"] = last_l
+                            st.rerun()
+                    with res_col2:
+                        if st.button("✕ Ні, вибрати інший курс вручну", key="btn_dismiss_resume", type="secondary", use_container_width=True):
+                            st.session_state["dismiss_resume_banner"] = True
+                            st.rerun()
+
                 # Clean compact header: No huge banner
                 st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
 
@@ -4728,7 +4818,12 @@ with content_container:
                     active_mod = st.session_state["gs_active_module"]
                     current_lessons = course_modules[active_mod]
 
-                    # Module Navigation: Visual Block Buttons with numbers
+                    # Load student's learning progress and watched lessons
+                    student_prog = load_student_progress(active_student_id)
+                    course_completed = student_prog.get("completed_lessons", {}).get(cur_course, [])
+                    last_watched_lesson = student_prog.get("last_lesson_name", "")
+
+                    # Module Navigation: Visual Block Buttons with numbers & completion badges
                     st.markdown("<h4 style='color: #e2e8f0; margin: 18px 0 10px 0;'>📚 Оберіть навчальний блок (модуль):</h4>", unsafe_allow_html=True)
                     n_bcols = min(len(mod_keys), 5)
                     b_cols = st.columns(n_bcols)
@@ -4736,8 +4831,11 @@ with content_container:
                         is_m_active = (m_k == active_mod)
                         btn_m_style = "primary" if is_m_active else "secondary"
                         short_m_name = m_k.replace("Модуль", "Блок").replace("№", "").strip()
+                        m_lessons = course_modules[m_k]
+                        comp_in_m = sum(1 for (fn, _) in m_lessons if fn in course_completed)
+                        badge_m = f"✅ {comp_in_m}/{len(m_lessons)}" if comp_in_m > 0 else f"{len(m_lessons)} ур."
                         with b_cols[b_idx % n_bcols]:
-                            if st.button(f"📁 {short_m_name}\n({len(course_modules[m_k])} ур.)", key=f"block_select_btn_{b_idx}", type=btn_m_style, use_container_width=True):
+                            if st.button(f"📁 {short_m_name}\n({badge_m})", key=f"block_select_btn_{b_idx}", type=btn_m_style, use_container_width=True):
                                 st.session_state["gs_active_module"] = m_k
                                 st.session_state["gs_active_lesson_path"] = None
                                 st.session_state["gs_active_lesson_fname"] = None
@@ -4758,6 +4856,10 @@ with content_container:
                     active_lesson_path = current_lessons[curr_idx][1] if current_lessons else None
                     cur_filename = current_lessons[curr_idx][0] if current_lessons else "Урок"
                     cur_clean_title = cur_filename.replace(".mp4", "").replace(".mov", "").replace(".mkv", "")
+
+                    # Automatically record viewing state for Zero Data Loss resume
+                    if cur_filename:
+                        save_student_progress(active_student_id, cur_course, active_mod, cur_filename, mark_as_watched=False)
 
                     # --- ACTIVE LESSON IN-APP VIDEO PLAYER (ZERO REDIRECTS TO GDRIVE) ---
                     cur_file_id = gdrive_file_ids.get(cur_course, {}).get(cur_filename)
@@ -4809,38 +4911,68 @@ with content_container:
                             st.session_state["gs_active_lesson_fname"] = current_lessons[curr_idx + 1][0]
                             st.rerun()
 
-                    # --- LESSONS LIST UNDER PLAYER (WITH INSTANT IN-APP PLAY BUTTON) ---
-                    st.markdown("<h4 style='color: #e2e8f0; margin: 24px 0 12px 0;'>📑 Список уроків поточного блоку:</h4>", unsafe_allow_html=True)
+                    # --- LESSONS LIST UNDER PLAYER (WITH INSTANT IN-APP PLAY BUTTON & COMPLETION TRACKING) ---
+                    tot_comp = len(course_completed)
+                    tot_lessons_cnt = sum(len(l_l) for l_l in course_modules.values())
+                    st.markdown(f"""
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin: 24px 0 12px 0;">
+                        <h4 style="color: #e2e8f0; margin: 0;">📑 Список уроків поточного блоку:</h4>
+                        <span style="color: #10b981; font-size: 12px; font-weight: 700; background: rgba(16, 185, 129, 0.15); padding: 3px 10px; border-radius: 6px; border: 1px solid rgba(16, 185, 129, 0.3);">
+                            🎓 Загальний прогрес: {tot_comp} з {tot_lessons_cnt} вивчено ({int(tot_comp/max(tot_lessons_cnt,1)*100)}%)
+                        </span>
+                    </div>
+                    """, unsafe_allow_html=True)
 
                     for l_idx, (fname, fpath) in enumerate(current_lessons):
                         clean_title = fname.replace(".mp4", "").replace(".mov", "").replace(".mkv", "")
                         sz_m = os.path.getsize(fpath) / (1024**2) if os.path.exists(fpath) else 0
                         is_curr = (l_idx == curr_idx)
+                        is_done = (fname in course_completed)
+                        is_sleep_spot = (fname == last_watched_lesson)
 
                         with st.container():
-                            c_card1, c_card2, c_card3 = st.columns([0.6, 5.0, 1.4])
+                            c_card1, c_card2, c_card3, c_card4 = st.columns([0.5, 4.3, 1.3, 1.4])
                             with c_card1:
-                                badge_bg = "#10b981" if is_curr else "#27272a"
-                                badge_color = "#ffffff" if is_curr else "#a1a1aa"
+                                badge_bg = "#10b981" if is_curr else ("#1e3a8a" if is_done else "#27272a")
+                                badge_color = "#ffffff" if (is_curr or is_done) else "#a1a1aa"
+                                badge_icon = "✓" if is_done else str(l_idx + 1)
                                 st.markdown(f"""
                                 <div style="background: {badge_bg}; color: {badge_color}; font-weight: 700; font-size: 13px; text-align: center; padding: 8px 0; border-radius: 8px; margin-top: 4px;">
-                                    {l_idx + 1}
+                                    {badge_icon}
                                 </div>
                                 """, unsafe_allow_html=True)
 
                             with c_card2:
+                                status_badges = []
+                                if is_done:
+                                    status_badges.append("<span style='color: #10b981; font-size: 11px; font-weight: 700;'>✅ Вивчено</span>")
+                                if is_sleep_spot:
+                                    status_badges.append("<span style='color: #f59e0b; font-size: 11px; font-weight: 700;'>📍 Останній перегляд</span>")
+
+                                badge_html = (" · " + " ".join(status_badges)) if status_badges else ""
                                 if is_curr:
-                                    st.markdown(f"<div style='color: #10b981; font-weight: 700; font-size: 15px;'>▶ {clean_title}</div>", unsafe_allow_html=True)
+                                    st.markdown(f"<div style='color: #10b981; font-weight: 700; font-size: 15px;'>▶ {clean_title} {badge_html}</div>", unsafe_allow_html=True)
                                     st.caption(f"📺 Зараз увімкнено у відеоплеєрі вгорі")
                                 else:
-                                    st.markdown(f"<div style='color: #e2e8f0; font-weight: 500; font-size: 15px;'>{clean_title}</div>", unsafe_allow_html=True)
-                                    st.caption(f"🎬 Натисніть «Запустити відео» праворуч для старту")
+                                    title_color = "#94a3b8" if is_done else "#e2e8f0"
+                                    st.markdown(f"<div style='color: {title_color}; font-weight: 500; font-size: 15px;'>{clean_title} {badge_html}</div>", unsafe_allow_html=True)
+                                    st.caption(f"🎬 Натисніть «Запустити» для перегляду")
 
                             with c_card3:
+                                if is_done:
+                                    if st.button("✅ Готово", key=f"tog_done_{l_idx}", use_container_width=True):
+                                        toggle_lesson_completion(active_student_id, cur_course, fname)
+                                        st.rerun()
+                                else:
+                                    if st.button("◯ Вивчити", key=f"tog_done_{l_idx}", use_container_width=True):
+                                        toggle_lesson_completion(active_student_id, cur_course, fname)
+                                        st.rerun()
+
+                            with c_card4:
                                 if is_curr:
                                     st.button("В ефірі ✓", key=f"active_btn_{l_idx}", disabled=True, use_container_width=True)
                                 else:
-                                    if st.button("▶ Запустити відео", key=f"play_lesson_btn_{l_idx}", type="primary", use_container_width=True):
+                                    if st.button("▶ Запустити", key=f"play_lesson_btn_{l_idx}", type="primary", use_container_width=True):
                                         st.session_state["gs_active_lesson_path"] = fpath or fname
                                         st.session_state["gs_active_lesson_fname"] = fname
                                         st.rerun()
