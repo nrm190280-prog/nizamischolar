@@ -879,8 +879,8 @@ if "current_app_mode" not in st.session_state:
     else:
         st.session_state["current_app_mode"] = MODE_COURSES
 
-# Render Top Studio Header (Expanded logo column, buttons shifted left)
-header_col_logo, header_col_tabs, header_col_tools = st.columns([2.1, 6.7, 1.2], gap="small")
+# Render Top Studio Header (Exact logo alignment right next to mode buttons)
+header_col_logo, header_col_tabs, header_col_tools = st.columns([1.9, 6.9, 1.2], gap="small")
 
 with header_col_logo:
     logo_scholar_path = "/Users/mac/.gemini/antigravity/scratch/academic_assist/logo_nizamischolar.png"
@@ -888,18 +888,18 @@ with header_col_logo:
         try:
             with open(logo_scholar_path, "rb") as lf:
                 b64_sc = base64.b64encode(lf.read()).decode("utf-8")
-            # In light theme, clean logo on transparent bg. In dark theme, crisp white pill badge.
-            # Shifted right by 22px (~5-6mm) towards the mode buttons.
+            # In light theme, clean seamless transparent logo without any box or shadow.
+            # Aligned strictly to the right edge with a clean gap before the 'КУРСИ' button.
             if effective_theme == "light":
                 logo_html = f"""
-                <div style="display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; margin-left: {user_logo_offset}px;">
-                    <img src="data:image/png;base64,{b64_sc}" style="height: 44px; display: block; object-fit: contain;">
+                <div style="display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; margin-left: {user_logo_offset}px;">
+                    <img src="data:image/png;base64,{b64_sc}" style="height: 42px; display: block; object-fit: contain;">
                 </div>
                 """
             else:
                 logo_html = f"""
-                <div style="display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; margin-left: {user_logo_offset}px;">
-                    <div style="background: #ffffff; border-radius: 9px; padding: 3px 10px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 3px 12px rgba(0,0,0,0.45); border: 1.5px solid rgba(255,255,255,0.3);">
+                <div style="display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; margin-left: {user_logo_offset}px;">
+                    <div style="background: rgba(255, 255, 255, 0.95); border-radius: 8px; padding: 2px 8px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.35);">
                         <img src="data:image/png;base64,{b64_sc}" style="height: 38px; display: block; object-fit: contain;">
                     </div>
                 </div>
