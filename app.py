@@ -906,25 +906,53 @@ if custom_css_rules:
     st.markdown(f"<style>{' '.join(custom_css_rules)}</style>", unsafe_allow_html=True)
 
 # === TOP STUDIO NAVIGATION BAR (SLOVO STUDIO STYLE) ===
-if "current_app_mode" not in st.session_state:
-    qp_tab = st.query_params.get("tab", "0")
-    # Default to COURSES if coming from recent media session
-    if qp_tab in ["9", "courses", "КУРСИ"]:
-        st.session_state["current_app_mode"] = MODE_COURSES
-    elif qp_tab in ["3", "trainers", "ТРЕНАЖЕРИ"]:
-        st.session_state["current_app_mode"] = MODE_TRAINERS
-    elif qp_tab in ["4", "library", "БІБЛІОТЕКА"]:
-        st.session_state["current_app_mode"] = MODE_LIBRARY
-    elif qp_tab in ["2", "projects", "ПРОЄКТИ"]:
-        st.session_state["current_app_mode"] = MODE_PROJECTS
-    elif qp_tab in ["8", "thesis", "МАГІСТЕРСЬКА"]:
-        st.session_state["current_app_mode"] = MODE_THESIS
-    elif qp_tab in ["6", "sanitizer", "САНІТАЙЗЕР"]:
-        st.session_state["current_app_mode"] = MODE_SANITIZER
-    elif qp_tab in ["7", "settings", "НАЛАШТУВАННЯ"]:
-        st.session_state["current_app_mode"] = MODE_SETTINGS
-    else:
-        st.session_state["current_app_mode"] = MODE_COURSES
+MODE_TAB_MAP = {
+    MODE_COURSES: "0",
+    MODE_TRAINERS: "3",
+    MODE_LIBRARY: "4",
+    MODE_PROJECTS: "2",
+    MODE_THESIS: "8",
+    MODE_SANITIZER: "6",
+    MODE_SETTINGS: "7"
+}
+
+TAB_MODE_MAP = {
+    "0": MODE_COURSES,
+    "9": MODE_COURSES,
+    "courses": MODE_COURSES,
+    "КУРСИ": MODE_COURSES,
+    "курси": MODE_COURSES,
+    "3": MODE_TRAINERS,
+    "trainers": MODE_TRAINERS,
+    "ТРЕНАЖЕРИ": MODE_TRAINERS,
+    "4": MODE_LIBRARY,
+    "library": MODE_LIBRARY,
+    "БІБЛІОТЕКА": MODE_LIBRARY,
+    "2": MODE_PROJECTS,
+    "projects": MODE_PROJECTS,
+    "ПРОЄКТИ": MODE_PROJECTS,
+    "8": MODE_THESIS,
+    "thesis": MODE_THESIS,
+    "МАГІСТЕРСЬКА": MODE_THESIS,
+    "6": MODE_SANITIZER,
+    "sanitizer": MODE_SANITIZER,
+    "САНІТАЙЗЕР": MODE_SANITIZER,
+    "7": MODE_SETTINGS,
+    "settings": MODE_SETTINGS,
+    "НАЛАШТУВАННЯ": MODE_SETTINGS,
+}
+
+qp_tab = st.query_params.get("tab")
+last_tab = st.session_state.get("_last_synced_tab")
+
+if qp_tab and qp_tab in TAB_MODE_MAP:
+    resolved_mode = TAB_MODE_MAP[qp_tab]
+    if qp_tab != last_tab or "current_app_mode" not in st.session_state:
+        st.session_state["current_app_mode"] = resolved_mode
+        st.session_state["_last_synced_tab"] = qp_tab
+elif "current_app_mode" not in st.session_state:
+    st.session_state["current_app_mode"] = MODE_COURSES
+    st.session_state["_last_synced_tab"] = "0"
 
 # Render Top Studio Header (Exact logo alignment right next to mode buttons)
 header_col_logo, header_col_tabs, header_col_tools = st.columns([1.5, 7.3, 1.2], gap="small")
@@ -1047,6 +1075,22 @@ def toggle_lesson_completion(student_id: str, course: str, lesson_fname: str):
     _persisted_state[f"student_progress_{student_id}"] = prog
     save_app_state({f"student_progress_{student_id}": prog})
 
+def mark_lesson_completed(student_id: str, course: str, lesson_fname: str):
+    prog = load_student_progress(student_id)
+    prog.setdefault("completed_lessons", {})
+    prog["completed_lessons"].setdefault(course, [])
+    if lesson_fname and lesson_fname not in prog["completed_lessons"][course]:
+        prog["completed_lessons"][course].append(lesson_fname)
+        p_file = os.path.join(STORAGE_DIR, "data", f"student_progress_{student_id}.json")
+        try:
+            os.makedirs(os.path.dirname(p_file), exist_ok=True)
+            with open(p_file, "w", encoding="utf-8") as pf:
+                json.dump(prog, pf, ensure_ascii=False, indent=2)
+        except Exception:
+            pass
+        _persisted_state[f"student_progress_{student_id}"] = prog
+        save_app_state({f"student_progress_{student_id}": prog})
+
 # Log current page load
 if "last_logged_visit" not in st.session_state:
     log_student_visit(active_student_id, "Вхід на платформу", f"Вкладка: {st.session_state.get('current_app_mode', 'КУРСИ')}")
@@ -1066,17 +1110,13 @@ with header_col_tabs:
                 st.session_state["current_app_mode"] = m_name
                 save_app_state({"current_app_mode": m_name})
                 log_student_visit(active_student_id, "Перехід у розділ", m_name)
+                tgt_tab = MODE_TAB_MAP.get(m_name, "0")
+                st.session_state["_last_synced_tab"] = tgt_tab
                 try:
-                    mode_query_map = {
-                        MODE_COURSES: "9",
-                        MODE_TRAINERS: "3",
-                        MODE_LIBRARY: "4",
-                        MODE_PROJECTS: "2",
-                        MODE_THESIS: "8",
-                        MODE_SANITIZER: "6",
-                        MODE_SETTINGS: "7"
-                    }
-                    st.query_params["tab"] = mode_query_map.get(m_name, "0")
+                    st.query_params["tab"] = tgt_tab
+                    if m_name != MODE_COURSES:
+                        st.query_params.pop("course", None)
+                        st.session_state["gs_selected_course"] = None
                 except Exception:
                     pass
                 st.rerun()
@@ -4607,12 +4647,11 @@ with content_container:
                 }
             }
 
-            if "gs_selected_course" not in st.session_state:
-                st.session_state["gs_selected_course"] = None
-
             qp_course = st.query_params.get("course")
             if qp_course and qp_course in course_map:
                 st.session_state["gs_selected_course"] = qp_course
+            else:
+                st.session_state["gs_selected_course"] = None
 
             # ================================================================
             # VIEW A: GENIUS SPACE CATALOG (CENTERED GRID OF BIG VISUAL CARDS)
@@ -4907,11 +4946,14 @@ with content_container:
                     with ctrl_col3:
                         has_next = curr_idx < len(current_lessons) - 1
                         if st.button("Наступний урок ⏭", disabled=not has_next, type="primary", use_container_width=True, key="btn_next_lesson"):
+                            # Automatic completion: current lesson is marked as completed when advancing!
+                            if cur_filename:
+                                mark_lesson_completed(active_student_id, cur_course, cur_filename)
                             st.session_state["gs_active_lesson_path"] = current_lessons[curr_idx + 1][1] or current_lessons[curr_idx + 1][0]
                             st.session_state["gs_active_lesson_fname"] = current_lessons[curr_idx + 1][0]
                             st.rerun()
 
-                    # --- LESSONS LIST UNDER PLAYER (WITH INSTANT IN-APP PLAY BUTTON & COMPLETION TRACKING) ---
+                    # --- LESSONS LIST UNDER PLAYER (WITH INSTANT IN-APP PLAY BUTTON & AUTOMATIC PROGRESS) ---
                     tot_comp = len(course_completed)
                     tot_lessons_cnt = sum(len(l_l) for l_l in course_modules.values())
                     st.markdown(f"""
@@ -4931,7 +4973,7 @@ with content_container:
                         is_sleep_spot = (fname == last_watched_lesson)
 
                         with st.container():
-                            c_card1, c_card2, c_card3, c_card4 = st.columns([0.5, 4.3, 1.3, 1.4])
+                            c_card1, c_card2, c_card3 = st.columns([0.6, 7.2, 2.2])
                             with c_card1:
                                 badge_bg = "#10b981" if is_curr else ("#1e3a8a" if is_done else "#27272a")
                                 badge_color = "#ffffff" if (is_curr or is_done) else "#a1a1aa"
@@ -4956,23 +4998,21 @@ with content_container:
                                 else:
                                     title_color = "#94a3b8" if is_done else "#e2e8f0"
                                     st.markdown(f"<div style='color: {title_color}; font-weight: 500; font-size: 15px;'>{clean_title} {badge_html}</div>", unsafe_allow_html=True)
-                                    st.caption(f"🎬 Натисніть «Запустити» для перегляду")
+                                    st.caption(f"🎬 Натисніть для перегляду уроку")
 
                             with c_card3:
-                                if is_done:
-                                    if st.button("✅ Готово", key=f"tog_done_{l_idx}", use_container_width=True):
-                                        toggle_lesson_completion(active_student_id, cur_course, fname)
-                                        st.rerun()
-                                else:
-                                    if st.button("◯ Вивчити", key=f"tog_done_{l_idx}", use_container_width=True):
-                                        toggle_lesson_completion(active_student_id, cur_course, fname)
-                                        st.rerun()
-
-                            with c_card4:
                                 if is_curr:
                                     st.button("В ефірі ✓", key=f"active_btn_{l_idx}", disabled=True, use_container_width=True)
                                 else:
-                                    if st.button("▶ Запустити", key=f"play_lesson_btn_{l_idx}", type="primary", use_container_width=True):
+                                    btn_play_txt = "▶ Повторити" if is_done else "▶ Запустити"
+                                    btn_play_type = "secondary" if is_done else "primary"
+                                    if st.button(btn_play_txt, key=f"play_lesson_btn_{l_idx}", type=btn_play_type, use_container_width=True):
+                                        # Automatic completion: auto-credit previous lessons in sequence
+                                        if cur_filename and l_idx > curr_idx:
+                                            mark_lesson_completed(active_student_id, cur_course, cur_filename)
+                                        for prev_i in range(0, l_idx):
+                                            prev_fn = current_lessons[prev_i][0]
+                                            mark_lesson_completed(active_student_id, cur_course, prev_fn)
                                         st.session_state["gs_active_lesson_path"] = fpath or fname
                                         st.session_state["gs_active_lesson_fname"] = fname
                                         st.rerun()
