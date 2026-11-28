@@ -4589,7 +4589,12 @@ with content_container:
                     col_target = c_cols[idx % 3]
                     with col_target:
                         prog_pct = int((cinfo["videos"] / cinfo["target"] * 100)) if cinfo["target"] > 0 else 0
-                        cover_img = os.path.join(covers_dir, f"{cname}.jpg")
+                        cover_candidates = [
+                            os.path.join(covers_dir, f"{cname}.jpg") if covers_dir else "",
+                            os.path.join(os.path.dirname(__file__), "courses_meta", ".course_covers", f"{cname}.jpg"),
+                            f"/Users/mac/Мої курси/.course_covers/{cname}.jpg"
+                        ]
+                        cover_img = next((c for c in cover_candidates if c and os.path.exists(c)), "")
                         meta_d = COURSE_META_INFO.get(cname, {
                             "title": cname,
                             "desc": "Практичний курс 720p HD",
@@ -4720,6 +4725,9 @@ with content_container:
                     if "gs_active_module" not in st.session_state or st.session_state["gs_active_module"] not in mod_keys:
                         st.session_state["gs_active_module"] = mod_keys[0]
 
+                    active_mod = st.session_state["gs_active_module"]
+                    current_lessons = course_modules[active_mod]
+
                     # Module Navigation: Visual Block Buttons with numbers
                     st.markdown("<h4 style='color: #e2e8f0; margin: 18px 0 10px 0;'>📚 Оберіть навчальний блок (модуль):</h4>", unsafe_allow_html=True)
                     n_bcols = min(len(mod_keys), 5)
@@ -4734,10 +4742,6 @@ with content_container:
                                 st.session_state["gs_active_lesson_path"] = None
                                 st.session_state["gs_active_lesson_fname"] = None
                                 st.rerun()
-
-                    # Current module's lessons
-                    active_mod = st.session_state["gs_active_module"]
-                    current_lessons = course_modules[active_mod]
 
                     # Pick default active lesson if not set
                     if "gs_active_lesson_path" not in st.session_state or not st.session_state["gs_active_lesson_path"]:
