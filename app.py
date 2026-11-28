@@ -677,27 +677,28 @@ else:  # auto by hour (Day: 7:00 - 19:00, Night: 19:00 - 7:00)
 
 st.session_state["effective_theme"] = effective_theme
 
-# Custom Designer Overrides (ONLY if user explicitly enabled custom palette)
-custom_design = _persisted_state.get("custom_designer_settings", {})
-use_custom = custom_design.get("active", False)
-user_bg_color = custom_design.get("bg_color", "") if use_custom else ""
-user_card_bg = custom_design.get("card_bg", "") if use_custom else ""
-user_title_color = custom_design.get("title_color", "") if use_custom else ""
-user_title_size = custom_design.get("title_size", 17) if use_custom else 17
-user_logo_offset = custom_design.get("logo_offset", 0)
+# Custom Designer Overrides (Live Auto-save)
+user_logo_offset = _persisted_state.get("logo_offset", 15)
+user_logo_height = _persisted_state.get("logo_height", 42)
 
-if use_custom and (user_bg_color or user_card_bg or user_title_color or user_title_size != 17):
-    custom_css_rules = []
-    if user_bg_color:
-        custom_css_rules.append(f".stApp {{ background-color: {user_bg_color} !important; }}")
-    if user_card_bg:
-        custom_css_rules.append(f".gs-course-card {{ background: {user_card_bg} !important; }}")
-    if user_title_color:
-        custom_css_rules.append(f".gs-card-title {{ color: {user_title_color} !important; }}")
-    if user_title_size:
-        custom_css_rules.append(f".gs-card-title {{ font-size: {user_title_size}px !important; }}")
-    if custom_css_rules:
-        st.markdown(f"<style>{' '.join(custom_css_rules)}</style>", unsafe_allow_html=True)
+if effective_theme == "light":
+    user_bg_color = _persisted_state.get("custom_day_bg", "")
+    user_card_bg = _persisted_state.get("custom_day_card", "")
+    user_title_color = _persisted_state.get("custom_day_title", "")
+else:
+    user_bg_color = _persisted_state.get("custom_night_bg", "")
+    user_card_bg = _persisted_state.get("custom_night_card", "")
+    user_title_color = _persisted_state.get("custom_night_title", "")
+
+custom_css_rules = []
+if user_bg_color:
+    custom_css_rules.append(f".stApp {{ background-color: {user_bg_color} !important; }}")
+if user_card_bg:
+    custom_css_rules.append(f".gs-course-card {{ background: {user_card_bg} !important; }}")
+if user_title_color:
+    custom_css_rules.append(f".gs-card-title {{ color: {user_title_color} !important; }}")
+if custom_css_rules:
+    st.markdown(f"<style>{' '.join(custom_css_rules)}</style>", unsafe_allow_html=True)
 
 # Standard Dark Theme CSS overrides
 if effective_theme == "dark" and not user_bg_color:
@@ -927,66 +928,11 @@ with header_col_logo:
         try:
             with open(logo_scholar_path, "rb") as lf:
                 b64_sc = base64.b64encode(lf.read()).decode("utf-8")
-            # Interactive Draggable & Resizable Logo directly with Mouse!
+            # Dynamic Logo with live position and size
             logo_html = f"""
-            <div id="nizami-interactive-logo" style="display: flex; align-items: center; justify-content: flex-end; position: relative; padding-right: 8px;">
-                <div id="logo-drag-wrapper" title="🖱️ Затисніть мишкою, щоб пересунути. Потягніть за правий нижній кут, щоб змінити розмір!" style="cursor: grab; display: inline-flex; align-items: center; justify-content: center; position: relative; resize: both; overflow: hidden; height: 42px; min-height: 24px; max-height: 85px; min-width: 60px; max-width: 260px; user-select: none;">
-                    <img id="logo-img" src="data:image/png;base64,{b64_sc}" style="height: 100%; width: 100%; object-fit: contain; pointer-events: none; display: block;">
-                </div>
+            <div style="display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; margin-left: {user_logo_offset}px;">
+                <img src="data:image/png;base64,{b64_sc}" style="height: {user_logo_height}px; max-height: 85px; display: block; object-fit: contain;">
             </div>
-            <script>
-            (function() {{
-                const el = document.getElementById('logo-drag-wrapper');
-                if (!el) return;
-                
-                // Restore saved drag offset and size from localStorage
-                try {{
-                    const savedX = localStorage.getItem('ns_logo_offset_x');
-                    const savedH = localStorage.getItem('ns_logo_height');
-                    if (savedX) el.style.transform = `translateX(${{savedX}}px)`;
-                    if (savedH) el.style.height = `${{savedH}}px`;
-                }} catch (e) {{}}
-                
-                let isDragging = false;
-                let startX = 0;
-                let currentX = 0;
-                try {{
-                    currentX = parseInt(localStorage.getItem('ns_logo_offset_x') || '0', 10);
-                }} catch(e) {{}}
-                
-                el.addEventListener('mousedown', function(e) {{
-                    const rect = el.getBoundingClientRect();
-                    // If clicking bottom-right corner resize handle, allow native resize
-                    if (e.clientX > rect.right - 18 && e.clientY > rect.bottom - 18) {{
-                        return;
-                    }}
-                    isDragging = true;
-                    startX = e.clientX - currentX;
-                    el.style.cursor = 'grabbing';
-                    e.preventDefault();
-                }});
-                
-                window.addEventListener('mousemove', function(e) {{
-                    if (!isDragging) return;
-                    currentX = e.clientX - startX;
-                    el.style.transform = `translateX(${{currentX}}px)`;
-                    try {{
-                        localStorage.setItem('ns_logo_offset_x', currentX);
-                    }} catch (e) {{}}
-                }});
-                
-                window.addEventListener('mouseup', function() {{
-                    if (isDragging) {{
-                        isDragging = false;
-                        el.style.cursor = 'grab';
-                    }}
-                    try {{
-                        const h = el.offsetHeight;
-                        if (h >= 24) localStorage.setItem('ns_logo_height', h);
-                    }} catch(e) {{}}
-                }});
-            }})();
-            </script>
             """
             st.markdown(logo_html, unsafe_allow_html=True)
         except Exception:
@@ -1148,47 +1094,105 @@ with header_col_tools:
             st.markdown("---")
             st.markdown("---")
             st.markdown("##### 🎨 Режим Дизайнера (Live Editor)")
-            st.caption("Керуйте кольорами окремо для Дня та Ночі, або скиньте до заводського стилю:")
+            st.caption("Оберіть колір — він зберігається та застосовується МИТТЄВО:")
             
             designer_theme_tab1, designer_theme_tab2 = st.tabs(["☀️ Денна тема", "🌙 Нічна тема"])
             with designer_theme_tab1:
-                st.caption("Налаштування відображення вдень (Light Mode):")
-                day_bg = st.color_picker("Фон сторінки (День):", value="#f8fafc", key="day_bg_picker")
-                day_card = st.color_picker("Фон карток (День):", value="#ffffff", key="day_card_picker")
-                day_title = st.color_picker("Колір тексту (День):", value="#0f172a", key="day_title_picker")
+                cur_day_bg = _persisted_state.get("custom_day_bg", "#f8fafc")
+                cur_day_card = _persisted_state.get("custom_day_card", "#ffffff")
+                cur_day_title = _persisted_state.get("custom_day_title", "#0f172a")
+
+                new_day_bg = st.color_picker("Фон сторінки (День):", value=cur_day_bg, key="day_bg_picker")
+                if new_day_bg != cur_day_bg:
+                    _persisted_state["custom_day_bg"] = new_day_bg
+                    save_app_state(_persisted_state)
+                    st.rerun()
+
+                new_day_card = st.color_picker("Фон карток (День):", value=cur_day_card, key="day_card_picker")
+                if new_day_card != cur_day_card:
+                    _persisted_state["custom_day_card"] = new_day_card
+                    save_app_state(_persisted_state)
+                    st.rerun()
+
+                new_day_title = st.color_picker("Колір тексту (День):", value=cur_day_title, key="day_title_picker")
+                if new_day_title != cur_day_title:
+                    _persisted_state["custom_day_title"] = new_day_title
+                    save_app_state(_persisted_state)
+                    st.rerun()
                 
             with designer_theme_tab2:
-                st.caption("Налаштування відображення вночі (Dark Mode):")
-                night_bg = st.color_picker("Фон сторінки (Ніч):", value="#0a0a0c", key="night_bg_picker")
-                night_card = st.color_picker("Фон карток (Ніч):", value="#14151f", key="night_card_picker")
-                night_title = st.color_picker("Колір тексту (Ніч):", value="#ffffff", key="night_title_picker")
+                cur_night_bg = _persisted_state.get("custom_night_bg", "#0a0a0c")
+                cur_night_card = _persisted_state.get("custom_night_card", "#14151f")
+                cur_night_title = _persisted_state.get("custom_night_title", "#ffffff")
 
-            new_sz = st.slider("Розмір назви курсу (px):", min_value=13, max_value=24, value=17, key="designer_title_sz_slider")
+                new_night_bg = st.color_picker("Фон сторінки (Ніч):", value=cur_night_bg, key="night_bg_picker")
+                if new_night_bg != cur_night_bg:
+                    _persisted_state["custom_night_bg"] = new_night_bg
+                    save_app_state(_persisted_state)
+                    st.rerun()
 
-            d_btn1, d_btn2 = st.columns(2)
-            with d_btn1:
-                if st.button("💾 Застосувати колір", key="save_designer_settings", type="primary", use_container_width=True):
-                    active_bg = day_bg if effective_theme == "light" else night_bg
-                    active_card = day_card if effective_theme == "light" else night_card
-                    active_title = day_title if effective_theme == "light" else night_title
-                    _persisted_state["custom_designer_settings"] = {
-                        "active": True,
-                        "bg_color": active_bg,
-                        "card_bg": active_card,
-                        "title_color": active_title,
-                        "title_size": new_sz
-                    }
+                new_night_card = st.color_picker("Фон карток (Ніч):", value=cur_night_card, key="night_card_picker")
+                if new_night_card != cur_night_card:
+                    _persisted_state["custom_night_card"] = new_night_card
                     save_app_state(_persisted_state)
-                    st.toast("Дизайн збережено для поточної теми!", icon="🎨")
                     st.rerun()
-            with d_btn2:
-                if st.button("🔄 Скинути до заводських", key="reset_designer_settings", use_container_width=True):
-                    _persisted_state.pop("custom_designer_settings", None)
-                    _persisted_state["theme_setting"] = "auto"
-                    st.session_state["theme_setting"] = "auto"
+
+                new_night_title = st.color_picker("Колір тексту (Ніч):", value=cur_night_title, key="night_title_picker")
+                if new_night_title != cur_night_title:
+                    _persisted_state["custom_night_title"] = new_night_title
                     save_app_state(_persisted_state)
-                    st.toast("Скинуто до заводського стилю Genius Space!", icon="🔄")
                     st.rerun()
+
+            st.markdown("---")
+            st.markdown("##### 📐 Керування логотипом:")
+            cur_logo_off = int(_persisted_state.get("logo_offset", 15))
+            cur_logo_h = int(_persisted_state.get("logo_height", 42))
+
+            off_c1, off_c2 = st.columns(2)
+            with off_c1:
+                new_off = st.slider("Зсув праворуч (px):", min_value=-50, max_value=80, value=cur_logo_off, key="sl_logo_off")
+                if new_off != cur_logo_off:
+                    _persisted_state["logo_offset"] = new_off
+                    save_app_state(_persisted_state)
+                    st.rerun()
+            with off_c2:
+                new_h = st.slider("Розмір висоти (px):", min_value=24, max_value=75, value=cur_logo_h, key="sl_logo_h")
+                if new_h != cur_logo_h:
+                    _persisted_state["logo_height"] = new_h
+                    save_app_state(_persisted_state)
+                    st.rerun()
+
+            btn_l, btn_r, btn_m, btn_p = st.columns(4)
+            with btn_l:
+                if st.button("⬅️ Вліво", key="btn_off_left", use_container_width=True):
+                    _persisted_state["logo_offset"] = cur_logo_off - 10
+                    save_app_state(_persisted_state)
+                    st.rerun()
+            with btn_r:
+                if st.button("Вправо ➡️", key="btn_off_right", use_container_width=True):
+                    _persisted_state["logo_offset"] = cur_logo_off + 10
+                    save_app_state(_persisted_state)
+                    st.rerun()
+            with btn_m:
+                if st.button("➖ Менше", key="btn_sz_less", use_container_width=True):
+                    _persisted_state["logo_height"] = max(24, cur_logo_h - 4)
+                    save_app_state(_persisted_state)
+                    st.rerun()
+            with btn_p:
+                if st.button("➕ Більше", key="btn_sz_more", use_container_width=True):
+                    _persisted_state["logo_height"] = min(75, cur_logo_h + 4)
+                    save_app_state(_persisted_state)
+                    st.rerun()
+
+            st.markdown("---")
+            if st.button("🔄 Скинути ВСЕ до заводських Genius Space", key="reset_designer_settings", type="primary", use_container_width=True):
+                for k in ["custom_day_bg", "custom_day_card", "custom_day_title", "custom_night_bg", "custom_night_card", "custom_night_title", "custom_designer_settings", "logo_offset", "logo_height"]:
+                    _persisted_state.pop(k, None)
+                _persisted_state["theme_setting"] = "auto"
+                st.session_state["theme_setting"] = "auto"
+                save_app_state(_persisted_state)
+                st.toast("Повністю скинуто до заводського еталонного стилю!", icon="🔄")
+                st.rerun()
 
             st.markdown("---")
             
