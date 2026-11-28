@@ -4437,6 +4437,16 @@ with content_container:
                         "meta_json": meta_json
                     }
 
+            # Load Per-Module Google Drive Direct URLs
+            gdrive_mod_file = os.path.join(os.path.dirname(__file__), "courses_meta", "all_modules_gdrive_links.json")
+            gdrive_modules = {}
+            if os.path.exists(gdrive_mod_file):
+                try:
+                    with open(gdrive_mod_file, "r", encoding="utf-8") as gmf:
+                        gdrive_modules = json.load(gmf)
+                except Exception:
+                    pass
+
             GDRIVE_COURSE_LINKS = {
                 "SMM": "https://drive.google.com/drive/folders/1HALjXZm5Yo3ZbXZqBFG36fTye6F-kZZ5",
                 "English_for_Freelancers": "https://drive.google.com/drive/folders/1MPHHDMSCjin9mLq_Ut6OTIVS4_iVvclV",
@@ -4743,12 +4753,12 @@ with content_container:
                         </div>
                         """, unsafe_allow_html=True)
 
+                        mod_gdrive_url = gdrive_modules.get(cur_course, {}).get(active_mod) or GDRIVE_COURSE_LINKS.get(cur_course, GDRIVE_MAIN_FOLDER)
                         c_gd1, c_gd2 = st.columns([1.5, 1.0])
                         with c_gd1:
-                            gdrive_f_url = GDRIVE_COURSE_LINKS.get(cur_course, GDRIVE_MAIN_FOLDER)
-                            st.link_button(f"🎬 Відкрити папку курсу «{meta_d['title']}» на Google Диску", gdrive_f_url, type="primary", use_container_width=True)
+                            st.link_button(f"🎬 Відкрити папку «{active_mod}» на Google Диску", mod_gdrive_url, type="primary", use_container_width=True)
                         with c_gd2:
-                            st.caption("ℹ️ Відео транслюються безпосередньо з вашого хмарного сховища Google Drive.")
+                            st.link_button("📂 Вся папка курсу на Диску", GDRIVE_COURSE_LINKS.get(cur_course, GDRIVE_MAIN_FOLDER), type="secondary", use_container_width=True)
 
                         # Manual Navigation Controls (Zero Autoplay to prevent falling asleep)
                         ctrl_col1, ctrl_col2, ctrl_col3 = st.columns([2, 2, 2])
@@ -4797,12 +4807,16 @@ with content_container:
                                     st.caption(f"💾 {sz_m:.1f} MB · Натисніть праворуч для запуску")
 
                             with c_card3:
-                                if is_curr:
-                                    st.button("В ефірі ✓", key=f"active_btn_{l_idx}", disabled=True, use_container_width=True)
+                                mod_gdrive_url = gdrive_modules.get(cur_course, {}).get(active_mod) or GDRIVE_COURSE_LINKS.get(cur_course, GDRIVE_MAIN_FOLDER)
+                                if fpath and os.path.exists(fpath):
+                                    if is_curr:
+                                        st.button("В ефірі ✓", key=f"active_btn_{l_idx}", disabled=True, use_container_width=True)
+                                    else:
+                                        if st.button("Увімкнути", key=f"watch_btn_{l_idx}", type="secondary", use_container_width=True):
+                                            st.session_state["gs_active_lesson_path"] = fpath
+                                            st.rerun()
                                 else:
-                                    if st.button("Увімкнути", key=f"watch_btn_{l_idx}", type="secondary", use_container_width=True):
-                                        st.session_state["gs_active_lesson_path"] = fpath
-                                        st.rerun()
+                                    st.link_button("▶ Дивитися", mod_gdrive_url, type="primary", use_container_width=True, key=f"gdrive_lesson_btn_{l_idx}")
 
                     # --- COURSE MATERIALS & NOTES ACCORDION ---
                     if notes_dict:
