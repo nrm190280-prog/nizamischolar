@@ -929,17 +929,22 @@ if "current_app_mode" not in st.session_state:
 header_col_logo, header_col_tabs, header_col_tools = st.columns([1.9, 6.9, 1.2], gap="small")
 
 with header_col_logo:
-    logo_scholar_path = os.path.join(os.path.dirname(__file__), "logo_nizamischolar.png")
+    if effective_theme == "dark":
+        logo_scholar_path = os.path.join(os.path.dirname(__file__), "logo_nizamischolar_darkmode.png")
+    else:
+        logo_scholar_path = os.path.join(os.path.dirname(__file__), "logo_nizamischolar.png")
+    if not os.path.exists(logo_scholar_path):
+        logo_scholar_path = os.path.join(os.path.dirname(__file__), "logo_nizamischolar.png")
     if not os.path.exists(logo_scholar_path):
         logo_scholar_path = "/Users/mac/.gemini/antigravity/scratch/academic_assist/logo_nizamischolar.png"
     if os.path.exists(logo_scholar_path):
         try:
             with open(logo_scholar_path, "rb") as lf:
                 b64_sc = base64.b64encode(lf.read()).decode("utf-8")
-            # Dynamic Logo with live position and size
+            # Dynamic Logo with live position and size, perfectly aligned to top button bar center
             logo_html = f"""
-            <div style="display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; margin-left: {user_logo_offset}px;">
-                <img src="data:image/png;base64,{b64_sc}" style="height: {user_logo_height}px; max-height: 85px; display: block; object-fit: contain;">
+            <div style="display: flex; align-items: center; justify-content: flex-end; height: 34px; padding-right: 8px; margin-left: {user_logo_offset}px;">
+                <img src="data:image/png;base64,{b64_sc}" style="height: {user_logo_height}px; max-height: 55px; width: auto; display: block; object-fit: contain;">
             </div>
             """
             st.markdown(logo_html, unsafe_allow_html=True)
