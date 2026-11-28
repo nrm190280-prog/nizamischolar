@@ -769,9 +769,12 @@ if effective_theme == "light":
     
     /* Popovers in Day Mode: Clean White with Crisp Dark Text */
     div[data-testid="stPopoverBody"],
+    div[data-testid="stPopoverBody"] > div,
     div[data-baseweb="popover"],
     div[data-baseweb="popover"] > div,
-    div[data-testid="stPopoverContent"] {
+    div[data-baseweb="popover"] [role="dialog"],
+    div[data-testid="stPopoverContent"],
+    div[data-testid="stPopoverContent"] > div {
         background-color: #ffffff !important;
         background: #ffffff !important;
         color: #0f172a !important;
@@ -779,35 +782,42 @@ if effective_theme == "light":
         box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12) !important;
         border-radius: 12px !important;
     }
-    div[data-testid="stPopoverBody"] *,
     div[data-baseweb="popover"] *,
+    div[data-testid="stPopoverBody"] *,
+    div[data-testid="stPopoverContent"] *,
     div[data-testid="stPopoverBody"] h5,
     div[data-testid="stPopoverBody"] p,
     div[data-testid="stPopoverBody"] span,
     div[data-testid="stPopoverBody"] label {
         color: #0f172a !important;
     }
-    div[data-testid="stPopoverBody"] div[data-testid="stRadio"] label {
+    div[data-testid="stPopoverBody"] div[data-testid="stRadio"] label,
+    div[data-baseweb="popover"] div[data-testid="stRadio"] label {
         background: #f8fafc !important;
         border: 1px solid #e2e8f0 !important;
         border-radius: 8px !important;
         color: #0f172a !important;
-        padding: 6px 10px !important;
-        margin-bottom: 4px !important;
+        padding: 8px 12px !important;
+        margin-bottom: 6px !important;
+        font-weight: 500 !important;
     }
-    div[data-testid="stPopoverBody"] div[data-testid="stRadio"] label:hover {
+    div[data-testid="stPopoverBody"] div[data-testid="stRadio"] label:hover,
+    div[data-baseweb="popover"] div[data-testid="stRadio"] label:hover {
         background: #f1f5f9 !important;
         border-color: #3b82f6 !important;
     }
-    div[data-testid="stPopoverBody"] div[data-testid="stRadio"] label:has(input:checked) {
+    div[data-testid="stPopoverBody"] div[data-testid="stRadio"] label:has(input:checked),
+    div[data-baseweb="popover"] div[data-testid="stRadio"] label:has(input:checked) {
         background: #eff6ff !important;
         border: 1.5px solid #2563eb !important;
         color: #1d4ed8 !important;
         font-weight: 700 !important;
     }
     div[data-testid="stPopoverBody"] input,
-    div[data-testid="stPopoverBody"] textarea {
-        background: #f8fafc !important;
+    div[data-testid="stPopoverBody"] textarea,
+    div[data-baseweb="popover"] input,
+    div[data-baseweb="popover"] textarea {
+        background: #ffffff !important;
         color: #0f172a !important;
         border: 1px solid #cbd5e1 !important;
     }
