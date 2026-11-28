@@ -10,6 +10,7 @@ import re
 import io
 import json
 import base64
+import urllib.parse
 from typing import Dict, Any, Optional, List
 from datetime import datetime
 import docx
@@ -63,6 +64,63 @@ from src.practice_manager import practice_mgr, PracticeManager
 
 COURSES_DB_PATH = os.path.join(STORAGE_DIR, "data", "courses_db.json")
 STATE_FILE_PATH = os.path.join(STORAGE_DIR, ".app_state.json")
+
+def get_nizamischolar_logo_b64() -> str:
+    logo_path = os.path.join(STORAGE_DIR, "logo_nizamischolar.png")
+    if os.path.exists(logo_path):
+        try:
+            with open(logo_path, "rb") as f:
+                return base64.b64encode(f.read()).decode("utf-8")
+        except Exception:
+            pass
+    return ""
+
+def render_guest_invite_card(link_url: str = "https://nizamischolar.streamlit.app/?student=guest", compact: bool = False):
+    b64_logo = get_nizamischolar_logo_b64()
+    logo_h = "36px" if compact else "48px"
+    logo_img_tag = f'<img src="data:image/png;base64,{b64_logo}" style="height: {logo_h}; max-height: 52px; width: auto; display: block;" alt="NizamiScholar">' if b64_logo else '<span style="font-size: 28px;">🎓</span>'
+    pad = "10px 14px" if compact else "18px 22px"
+    f_size = "14px" if compact else "18px"
+    sub_size = "11px" if compact else "12px"
+    
+    html = f"""
+    <a href="{link_url}" target="_blank" style="text-decoration: none; display: block; margin: 8px 0;">
+        <div style="background: linear-gradient(135deg, #090d16 0%, #1e1b4b 55%, #172554 100%); 
+                    border: 1.5px solid #3b82f6; 
+                    border-radius: 14px; 
+                    padding: {pad}; 
+                    box-shadow: 0 8px 30px rgba(37, 99, 235, 0.28), 0 0 1px 1px rgba(255,255,255,0.08); 
+                    display: flex; 
+                    align-items: center; 
+                    justify-content: space-between; 
+                    gap: 14px;
+                    cursor: pointer;
+                    transition: transform 0.2s, box-shadow 0.2s;">
+            <div style="flex-shrink: 0; background: #ffffff; padding: 6px 14px; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.35); display: flex; align-items: center;">
+                {logo_img_tag}
+            </div>
+            <div style="flex-grow: 1;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 2px;">
+                    <span style="background: linear-gradient(90deg, #3b82f6, #6366f1); color: #ffffff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">🎓 VIP ГОСТЬОВИЙ ДОСТУП</span>
+                    <span style="color: #10b981; font-size: 11px; font-weight: 700;">● Прямий вхід</span>
+                </div>
+                <div style="color: #ffffff; font-size: {f_size}; font-weight: 800; line-height: 1.2; margin-bottom: 2px;">
+                    NizamiScholar · Преміальний Кабінет
+                </div>
+                <div style="color: #94a3b8; font-size: {sub_size};">
+                    Повний доступ до курсів Genius Space, AI-агентів, маркетингу та тренажерів. Натисніть для переходу!
+                </div>
+            </div>
+            <div style="flex-shrink: 0;">
+                <div style="background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; font-weight: 700; font-size: 12px; padding: 8px 14px; border-radius: 8px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4); display: flex; align-items: center; gap: 5px;">
+                    <span>Відкрити</span>
+                    <span style="font-size: 14px;">🚀</span>
+                </div>
+            </div>
+        </div>
+    </a>
+    """
+    st.markdown(html, unsafe_allow_html=True)
 
 # SLOVO STUDIO TOP BAR NAVIGATION MODES (Short, Pro-Action Nouns)
 MODE_COURSES = "КУРСИ"
@@ -955,7 +1013,7 @@ elif "current_app_mode" not in st.session_state:
     st.session_state["_last_synced_tab"] = "0"
 
 # Render Top Studio Header (Exact logo alignment right next to mode buttons)
-header_col_logo, header_col_tabs, header_col_tools = st.columns([1.5, 7.3, 1.2], gap="small")
+header_col_logo, header_col_tabs, header_col_tools = st.columns([1.5, 7.0, 1.5], gap="small")
 
 with header_col_logo:
     logo_scholar_path = os.path.join(os.path.dirname(__file__), "logo_nizamischolar.png")
@@ -965,35 +1023,43 @@ with header_col_logo:
         try:
             with open(logo_scholar_path, "rb") as lf:
                 b64_sc = base64.b64encode(lf.read()).decode("utf-8")
-            # 100% Pure Original Logo without any pixel filters
+            # 100% Pure Original Logo (clickable to return to Home / Courses catalog)
             if effective_theme == "dark":
                 logo_html = f"""
-                <div style="display: flex; align-items: center; justify-content: flex-start; height: 34px; padding-left: 0px; margin-left: {user_logo_offset}px;">
-                    <div style="background: #ffffff; border-radius: 8px; padding: 2px 10px; display: inline-flex; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.35);">
-                        <img src="data:image/png;base64,{b64_sc}" style="height: {user_logo_height}px; max-height: 48px; width: auto; display: block; object-fit: contain;">
+                <a href="?tab=0" target="_self" title="На головну (Каталог курсів)" style="text-decoration: none; cursor: pointer; display: block;">
+                    <div style="display: flex; align-items: center; justify-content: flex-start; height: 34px; padding-left: 0px; margin-left: {user_logo_offset}px;">
+                        <div style="background: #ffffff; border-radius: 8px; padding: 2px 10px; display: inline-flex; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.35);">
+                            <img src="data:image/png;base64,{b64_sc}" style="height: {user_logo_height}px; max-height: 48px; width: auto; display: block; object-fit: contain;">
+                        </div>
                     </div>
-                </div>
+                </a>
                 """
             else:
                 logo_html = f"""
-                <div style="display: flex; align-items: center; justify-content: flex-start; height: 34px; padding-left: 0px; margin-left: {user_logo_offset}px;">
-                    <img src="data:image/png;base64,{b64_sc}" style="height: {user_logo_height}px; max-height: 48px; width: auto; display: block; object-fit: contain;">
-                </div>
+                <a href="?tab=0" target="_self" title="На головну (Каталог курсів)" style="text-decoration: none; cursor: pointer; display: block;">
+                    <div style="display: flex; align-items: center; justify-content: flex-start; height: 34px; padding-left: 0px; margin-left: {user_logo_offset}px;">
+                        <img src="data:image/png;base64,{b64_sc}" style="height: {user_logo_height}px; max-height: 48px; width: auto; display: block; object-fit: contain;">
+                    </div>
+                </a>
                 """
             st.markdown(logo_html, unsafe_allow_html=True)
         except Exception:
             st.markdown("""
-            <div style="display: flex; align-items: center; gap: 8px; padding-top: 4px;">
-                <span style="font-size: 22px;">🎓</span>
-                <span style="font-size: 16px; font-weight: 900; letter-spacing: -0.5px; color: #ffffff; text-transform: uppercase;">NizamiScholar</span>
-            </div>
+            <a href="?tab=0" target="_self" style="text-decoration: none;">
+                <div style="display: flex; align-items: center; gap: 8px; padding-top: 4px; cursor: pointer;">
+                    <span style="font-size: 22px;">🎓</span>
+                    <span style="font-size: 16px; font-weight: 900; letter-spacing: -0.5px; color: #ffffff; text-transform: uppercase;">NizamiScholar</span>
+                </div>
+            </a>
             """, unsafe_allow_html=True)
     else:
         st.markdown("""
-        <div style="display: flex; align-items: center; gap: 8px; padding-top: 4px;">
-            <span style="font-size: 22px;">🎓</span>
-            <span style="font-size: 16px; font-weight: 900; letter-spacing: -0.5px; color: #ffffff; text-transform: uppercase;">NizamiScholar</span>
-        </div>
+        <a href="?tab=0" target="_self" style="text-decoration: none;">
+            <div style="display: flex; align-items: center; gap: 8px; padding-top: 4px; cursor: pointer;">
+                <span style="font-size: 22px;">🎓</span>
+                <span style="font-size: 16px; font-weight: 900; letter-spacing: -0.5px; color: #ffffff; text-transform: uppercase;">NizamiScholar</span>
+            </div>
+        </a>
         """, unsafe_allow_html=True)
 
 # === STUDENT ACCESS & PRIVACY CONTROL ===
@@ -1122,7 +1188,7 @@ with header_col_tabs:
                 st.rerun()
 
 with header_col_tools:
-    tool_theme, tool_c1, tool_c2 = st.columns([1.1, 1.6, 1.0])
+    tool_theme, tool_c1, tool_invite, tool_c2 = st.columns([1.0, 1.3, 1.4, 0.9])
     with tool_theme:
         t_icon = "☀️" if curr_theme_setting == "light" else ("🌙" if curr_theme_setting == "dark" else "🌓")
         with st.popover(t_icon, help="Режим День / Ніч / Авто"):
@@ -1183,6 +1249,19 @@ with header_col_tools:
                         resp = f"Для повної генерації перевірте GEMINI_API_KEY у шестеренці ⚙️ (налаштування)."
                     st.session_state["chat_history"].append({"role": "assistant", "text": resp})
                     st.rerun()
+
+    with tool_invite:
+        # Popover Quick Guest Invite & Share with authentic logo
+        with st.popover("🎁 Інвайт", help="Гостьове посилання та візитка з логотипом"):
+            st.markdown("##### 🎁 Гостьовий доступ для сина / друзів")
+            st.caption("Натисніть на картку з логотипом для перевірки або надішліть посилання в один клік:")
+            render_guest_invite_card("https://nizamischolar.streamlit.app/?student=guest", compact=True)
+            
+            tg_url_h = "https://t.me/share/url?url=https%3A%2F%2Fnizamischolar.streamlit.app%2F%3Fstudent%3Dguest&text=" + urllib.parse.quote("🎓 Твій персональний доступ до платформи NizamiScholar (курси Genius Space, AI та тренажери):")
+            st.markdown(f'<a href="{tg_url_h}" target="_blank" style="text-decoration:none;"><button style="width:100%;background:#0088cc;color:white;border:none;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:4px;">📲 Надіслати в Telegram</button></a>', unsafe_allow_html=True)
+            
+            wa_url_h = "https://api.whatsapp.com/send?text=" + urllib.parse.quote("🎓 Твій доступ до платформи NizamiScholar: https://nizamischolar.streamlit.app/?student=guest")
+            st.markdown(f'<a href="{wa_url_h}" target="_blank" style="text-decoration:none;"><button style="width:100%;background:#25D366;color:white;border:none;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:6px;">💬 Надіслати у WhatsApp</button></a>', unsafe_allow_html=True)
 
     with tool_c2:
         # Quick Settings & Debug Gear popover (Шестеренка)
@@ -3672,9 +3751,20 @@ with content_container:
                 else:
                     st.info("Журнал активності очікує перших відвідувачів.")
 
-                st.markdown("##### 🔗 Швидкі персональні посилання для надсилання:")
-                st.code("👉 Для сина/друзів: https://nizamischolar.streamlit.app/?student=guest", language="text")
-                st.code("👉 Особистий вхід автора: https://nizamischolar.streamlit.app/?student=renat", language="text")
+                st.markdown("##### 🔗 Інтерактивна VIP-перепустка з логотипом (натисніть на картку або логотип для входу):")
+                render_guest_invite_card("https://nizamischolar.streamlit.app/?student=guest", compact=False)
+
+                sh_c1, sh_c2 = st.columns([1, 1])
+                with sh_c1:
+                    tg_url_s = "https://t.me/share/url?url=https%3A%2F%2Fnizamischolar.streamlit.app%2F%3Fstudent%3Dguest&text=" + urllib.parse.quote("🎓 Твій персональний доступ до платформи NizamiScholar (курси Genius Space, AI та тренажери):")
+                    st.markdown(f'<a href="{tg_url_s}" target="_blank" style="text-decoration:none;"><button style="width:100%;background:#0088cc;color:white;border:none;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;">📲 Надіслати сину/друзям в Telegram</button></a>', unsafe_allow_html=True)
+                with sh_c2:
+                    wa_url_s = "https://api.whatsapp.com/send?text=" + urllib.parse.quote("🎓 Твій доступ до платформи NizamiScholar: https://nizamischolar.streamlit.app/?student=guest")
+                    st.markdown(f'<a href="{wa_url_s}" target="_blank" style="text-decoration:none;"><button style="width:100%;background:#25D366;color:white;border:none;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;">💬 Надіслати у WhatsApp</button></a>', unsafe_allow_html=True)
+
+                st.markdown("---")
+                st.caption("🔑 Особистий вхід автора (відкриває розділи магістерської):")
+                st.code("https://nizamischolar.streamlit.app/?student=renat", language="text")
 
         prof = st.session_state.get("user_profile") or student_profiles.get(active_prof_key, {})
 
