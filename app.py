@@ -4968,8 +4968,14 @@ with content_container:
                     st.warning("⚠️ Відеоуроки цього курсу зараз завантажуються з Genius Space. Зачекайте або перевірте статус завантаження.")
                 else:
                     def sort_mod_key(name):
+                        if any(k in name.lower() for k in ["вступ", "організац", "intro", "0"]):
+                            return 0
                         m = re.search(r'\d+', name)
-                        return int(m.group(0)) if m else 999
+                        if m:
+                            return int(m.group(0))
+                        if any(k in name.lower() for k in ["бонус", "bonus"]):
+                            return 999
+                        return 500
 
                     mod_keys = sorted(list(course_modules.keys()), key=sort_mod_key)
 
@@ -4985,23 +4991,36 @@ with content_container:
                     course_completed = student_prog.get("completed_lessons", {}).get(cur_course, [])
                     last_watched_lesson = student_prog.get("last_lesson_name", "")
 
-                    # Module Navigation: Visual Block Buttons with numbers & completion badges
+                    # Module Navigation: Responsive, mobile-friendly Horizontal Pills (sorted strictly 1, 2, 3...)
                     st.markdown("<h4 style='color: #e2e8f0; margin: 18px 0 10px 0;'>📚 Оберіть навчальний блок (модуль):</h4>", unsafe_allow_html=True)
-                    n_bcols = min(len(mod_keys), 5)
-                    b_cols = st.columns(n_bcols)
-                    for b_idx, m_k in enumerate(mod_keys):
-                        is_m_active = (m_k == active_mod)
-                        btn_m_style = "primary" if is_m_active else "secondary"
-                        short_m_name = m_k.replace("Модуль", "Блок").replace("№", "").strip()
-                        m_lessons = course_modules[m_k]
+                    
+                    def format_mod_pill(m_k):
+                        m_num = re.search(r'\d+', m_k)
+                        num_str = f"Блок {m_num.group(0)}" if m_num else m_k
+                        clean_title = re.sub(r'^(Модуль|Блок|№|\d+|\s+)+', '', m_k).strip('-: ').strip()
+                        m_lessons = course_modules.get(m_k, [])
                         comp_in_m = sum(1 for (fn, _) in m_lessons if fn in course_completed)
                         badge_m = f"✅ {comp_in_m}/{len(m_lessons)}" if comp_in_m > 0 else f"{len(m_lessons)} ур."
-                        with b_cols[b_idx % n_bcols]:
-                            if st.button(f"📁 {short_m_name}\n({badge_m})", key=f"block_select_btn_{b_idx}", type=btn_m_style, use_container_width=True):
-                                st.session_state["gs_active_module"] = m_k
-                                st.session_state["gs_active_lesson_path"] = None
-                                st.session_state["gs_active_lesson_fname"] = None
-                                st.rerun()
+                        if clean_title and len(clean_title) > 2:
+                            short_t = clean_title if len(clean_title) <= 22 else clean_title[:20] + ".."
+                            return f"📁 {num_str}: {short_t} ({badge_m})"
+                        return f"📁 {num_str} ({badge_m})"
+
+                    selected_mod = st.pills(
+                        label="Навчальні блоки",
+                        options=mod_keys,
+                        default=active_mod,
+                        format_func=format_mod_pill,
+                        selection_mode="single",
+                        label_visibility="collapsed",
+                        key="mod_pills_selector"
+                    )
+
+                    if selected_mod and selected_mod != active_mod:
+                        st.session_state["gs_active_module"] = selected_mod
+                        st.session_state["gs_active_lesson_path"] = None
+                        st.session_state["gs_active_lesson_fname"] = None
+                        st.rerun()
 
                     # Pick default active lesson if not set
                     if "gs_active_lesson_path" not in st.session_state or not st.session_state["gs_active_lesson_path"]:
